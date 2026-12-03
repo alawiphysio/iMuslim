@@ -116,7 +116,11 @@ class ZakatActivity : Activity() {
                 background = GradientDrawable().apply { cornerRadius = 14 * d; setColor(0x22FFFFFF); setStroke(dp(1), 0x44D9B44A) }
                 setPadding(dp(12), dp(10), dp(12), dp(10))
                 addTextChangedListener(object : android.text.TextWatcher {
-                    override fun afterTextChanged(s: android.text.Editable?) { sp.edit().putString(key, s.toString()).apply(); calc() }
+                    override fun afterTextChanged(s: android.text.Editable?) {
+                        sp.edit().putString(key, s.toString()).apply()
+                        if (key == "gold_price" && hasFocus()) sp.edit().putBoolean("gold_manual", true).apply()
+                        calc()
+                    }
                     override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
                     override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
                 })
@@ -142,6 +146,12 @@ class ZakatActivity : Activity() {
         priceTv = tv("جاري جلب سعر الذهب…", 12f, 0xFFA9BDB4.toInt())
         prices.addView(priceTv)
         field(prices, "gold_price", "سعر جرام الذهب عيار 24", "مثلاً 400")
+        // لو كتبت السعر بيدك: نوقف التحديث التلقائي لين تضغط «حدّث السعر»
+        prices.addView(tv("🔄 حدّث سعر الذهب الحين", 14f, C_GOLD, true).apply {
+            gravity = Gravity.CENTER; setPadding(0, dp(10), 0, dp(10))
+            background = GradientDrawable().apply { cornerRadius = 18 * d; setColor(0x26D9B44A); setStroke(dp(1), 0x66D9B44A) }
+            setOnClickListener { sp.edit().putBoolean("gold_manual", false).apply(); fetchGold() }
+        }, LinearLayout.LayoutParams(-1, -2).also { it.topMargin = dp(8) })
         field(prices, "silver_price", "سعر جرام الفضة (من محل الذهب أو البنك)", "مثلاً 5")
         val basis = tv("", 14f, C_GOLD, true).apply { setPadding(0, dp(12), 0, 0) }
         fun showBasis() { basis.text = if (basisSilver) "النصاب: بالفضة 595 جم (الأحوط للفقراء) — اضغط للتغيير" else "النصاب: بالذهب 85 جم — اضغط للتغيير" }
@@ -181,6 +191,7 @@ class ZakatActivity : Activity() {
     private fun num(k: String) = fields[k]?.text?.toString()?.replace(",", "")?.replace("٫", ".")?.let { Fmt.latinDigits(it).toDoubleOrNull() } ?: 0.0
 
     private fun fetchGold() {
+        priceTv.text = "⏳ جاري جلب سعر الذهب…"
         Thread {
             val p = try {
                 val c = URL("https://xaus.com/api/v1/spot?unit=gram").openConnection() as HttpURLConnection
@@ -191,10 +202,15 @@ class ZakatActivity : Activity() {
                 if (usdGram.isNaN() || usdGram <= 0) null else usdGram * 3.75   // الريال مربوط بالدولار
             } catch (e: Exception) { null }
             runOnUiThread {
+                val time = android.text.format.DateFormat.format("hh:mm a", System.currentTimeMillis())
                 if (p != null) {
-                    priceTv.text = "✅ سعر الذهب العالمي الآن: ${"%.1f".format(p)} ريال/جم (عيار 24، بدون مصنعية)"
-                    if (num("gold_price") == 0.0) fields["gold_price"]?.setText("%.1f".format(p))
-                } else priceTv.text = "ما قدرت أجيب السعر (تأكد من النت) — اكتبه بنفسك"
+                    sp.edit().putLong("gold_at", System.currentTimeMillis()).apply()
+                    priceTv.text = "✅ سعر الذهب العالمي: ${"%.1f".format(p)} ريال/جم • حُدّث $time"
+                    if (!sp.getBoolean("gold_manual", false) || num("gold_price") == 0.0) {
+                        fields["gold_price"]?.setText("%.1f".format(p))
+                        sp.edit().putBoolean("gold_manual", false).apply()
+                    }
+                } else priceTv.text = "ما قدرت أجيب السعر (تأكد من النت) — اكتبه بنفسك أو اضغط «حدّث»"
             }
         }.start()
     }
