@@ -30,17 +30,41 @@ import kotlin.math.min
 import kotlin.math.sin
 
 object QiblaMath {
-    const val KAABA_LAT = 21.4225
-    const val KAABA_LNG = 39.8262
+    const val KAABA_LAT = 21.422487
+    const val KAABA_LNG = 39.826206
+    const val AQSA_LAT = 31.776100
+    const val AQSA_LNG = 35.235800
 
-    /** اتجاه القبلة بالدرجات من الشمال الحقيقي */
-    fun bearing(lat: Double, lng: Double): Double {
+    /** اتجاه القبلة بالدرجات من الشمال الحقيقي (الدائرة العظمى) */
+    fun bearing(lat: Double, lng: Double): Double = bearingTo(lat, lng, KAABA_LAT, KAABA_LNG)
+
+    /** اتجاه المسجد الأقصى (أولى القبلتين) */
+    fun aqsa(lat: Double, lng: Double): Double = bearingTo(lat, lng, AQSA_LAT, AQSA_LNG)
+
+    fun bearingTo(lat: Double, lng: Double, tLat: Double, tLng: Double): Double {
         val p1 = Math.toRadians(lat)
-        val p2 = Math.toRadians(KAABA_LAT)
-        val dl = Math.toRadians(KAABA_LNG - lng)
+        val p2 = Math.toRadians(tLat)
+        val dl = Math.toRadians(tLng - lng)
         val y = sin(dl) * cos(p2)
         val x = cos(p1) * sin(p2) - sin(p1) * cos(p2) * cos(dl)
         return (Math.toDegrees(atan2(y, x)) + 360.0) % 360.0
+    }
+
+    /** موقع الشمس (الاتجاه، الارتفاع) — للتأكد من صحة البوصلة بالعين */
+    fun sun(lat: Double, lng: Double, t: Long = System.currentTimeMillis()): Pair<Double, Double> {
+        val d = t / 86_400_000.0 + 2440587.5 - 2451545.0
+        val g = Math.toRadians((357.529 + 0.98560028 * d) % 360)
+        val q = (280.459 + 0.98564736 * d) % 360
+        val L = Math.toRadians(q + 1.915 * sin(g) + 0.020 * sin(2 * g))
+        val e = Math.toRadians(23.439 - 0.00000036 * d)
+        val ra = Math.toDegrees(atan2(cos(e) * sin(L), cos(L)))
+        val dec = Math.asin(sin(e) * sin(L))
+        val gmst = (18.697374558 + 24.06570982441908 * d) % 24
+        val h = Math.toRadians(((gmst * 15 + lng - ra) % 360 + 540) % 360 - 180)
+        val la = Math.toRadians(lat)
+        val alt = Math.toDegrees(Math.asin(sin(la) * sin(dec) + cos(la) * cos(dec) * cos(h)))
+        val az = (Math.toDegrees(atan2(sin(h), cos(h) * sin(la) - Math.tan(dec) * cos(la))) + 180 + 360) % 360
+        return az to alt
     }
 
     fun distanceKm(lat: Double, lng: Double): Int {
@@ -55,6 +79,8 @@ class CompassView(ctx: Context) : View(ctx) {
     var azimuth = 0f          // اتجاه الجوال من الشمال الحقيقي
         set(v) { field = v; invalidate() }
     var qibla = 0f
+    var aqsa = Float.NaN
+    var sunAz = Float.NaN
     var aligned = false
         set(v) { field = v; invalidate() }
 
@@ -101,6 +127,29 @@ class CompassView(ctx: Context) : View(ctx) {
             val a = Math.toRadians(deg - 90.0)
             p.color = if (deg == 0f) 0xFFFF6B6B.toInt() else C_TEXT
             c.drawText(t, (cx + r * 0.72f * cos(a)).toFloat(), (cy + r * 0.72f * sin(a)).toFloat() + 7 * d, p)
+        }
+        // ☀ الشمس (لو طالعة): تتأكد بعينك إن البوصلة صح
+        if (!sunAz.isNaN()) {
+            c.save(); c.rotate(sunAz, cx, cy)
+            p.shader = RadialGradient(cx, cy - r * 0.86f, r * 0.11f, intArrayOf(0xFFFFE08A.toInt(), 0x00FFE08A), null, Shader.TileMode.CLAMP)
+            c.drawCircle(cx, cy - r * 0.86f, r * 0.11f, p); p.shader = null
+            p.color = 0xFFFFD54F.toInt(); c.drawCircle(cx, cy - r * 0.86f, r * 0.045f, p)
+            c.restore()
+        }
+        // سهم المسجد الأقصى (أولى القبلتين) — فضي ورفيع
+        if (!aqsa.isNaN()) {
+            c.save(); c.rotate(aqsa, cx, cy)
+            val n2 = Path().apply {
+                moveTo(cx, cy - r * 0.5f); lineTo(cx - r * 0.035f, cy); lineTo(cx + r * 0.035f, cy); close()
+            }
+            p.color = 0xCCB8C7D9.toInt(); c.drawPath(n2, p)
+            // قبة صغيرة
+            val qx = cx; val qy = cy - r * 0.6f; val qs = r * 0.07f
+            p.color = 0xFFE6C15A.toInt()
+            c.drawArc(RectF(qx - qs, qy - qs, qx + qs, qy + qs), 180f, 180f, true, p)
+            p.color = 0xFF5B8FC9.toInt()
+            c.drawRect(qx - qs, qy, qx + qs, qy + qs * 0.8f, p)
+            c.restore()
         }
         // سهم القبلة
         c.save()
@@ -151,6 +200,21 @@ class QiblaActivity : Activity(), SensorEventListener {
     private val rotR = FloatArray(9)
     private val rot = FloatArray(9)
     private val orient = FloatArray(3)
+    private val upright = FloatArray(9)
+    private var aqsaDeg = 0f
+    private lateinit var aqsaTv: TextView
+    private lateinit var accTv: TextView
+    private var lat = 0.0
+    private var lng = 0.0
+    private var magAcc = SensorManager.SENSOR_STATUS_ACCURACY_HIGH
+    private var magField = 50f
+    private var headingErr = -1f
+    private val accel = FloatArray(3)
+    private val magn = FloatArray(3)
+    private var haveAcc = false
+    private var haveMag = false
+    private var useFallback = false
+    private var lastEvent = 0L
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -182,6 +246,16 @@ class QiblaActivity : Activity(), SensorEventListener {
         col.addView(hint)
         degTv = tv("", 12f, 0xFFA9BDB4.toInt()).apply { setPadding(0, dp(10), 0, 0) }
         col.addView(degTv)
+        aqsaTv = tv("", 12f, 0xFFB8C7D9.toInt())
+        col.addView(aqsaTv)
+        accTv = tv("", 12f, 0xFFA9BDB4.toInt()).apply { setPadding(0, dp(6), 0, 0) }
+        col.addView(accTv)
+        col.addView(tv("🕋 السهم الذهبي: الكعبة   •   🔷 الفضي: المسجد الأقصى   •   ☀ الشمس", 11f, 0xFFA9BDB4.toInt()).apply { setPadding(0, dp(8), 0, 0) })
+        col.addView(TextView(this).apply {
+            text = "🔄 إعادة معايرة البوصلة"; textSize = 14f; setTextColor(C_GOLD); gravity = Gravity.CENTER
+            setPadding(0, dp(12), 0, dp(4))
+            setOnClickListener { recalibrate() }
+        })
         setLocation(prefs.lat, prefs.lng, false)
         frame.addView(col)
         setContentView(frame)
@@ -192,6 +266,11 @@ class QiblaActivity : Activity(), SensorEventListener {
 
     /** نحسب القبلة من موقعك الدقيق (مهم جداً داخل مكة: الفرق بين حيّ وحيّ يغيّر الاتجاه كلياً) */
     private fun setLocation(lat: Double, lng: Double, precise: Boolean) {
+        this.lat = lat; this.lng = lng
+        aqsaDeg = QiblaMath.aqsa(lat, lng).toFloat()
+        compass.aqsa = aqsaDeg
+        aqsaTv.text = "🔷 اتجاه المسجد الأقصى ${Fmt.num(aqsaDeg.toInt())}° • يبعد ${Fmt.num(run { val r = FloatArray(1); Location.distanceBetween(lat, lng, QiblaMath.AQSA_LAT, QiblaMath.AQSA_LNG, r); (r[0] / 1000).toInt() })} كم"
+        updateSun()
         val km = QiblaMath.distanceKm(lat, lng)
         qibla = QiblaMath.bearing(lat, lng).toFloat()
         declination = GeomagneticField(lat.toFloat(), lng.toFloat(), 0f, System.currentTimeMillis()).declination
@@ -242,20 +321,74 @@ class QiblaActivity : Activity(), SensorEventListener {
         if (grantResults.any { it == android.content.pm.PackageManager.PERMISSION_GRANTED }) fetchPreciseLocation()
     }
 
+    private fun updateSun() {
+        val (az, alt) = QiblaMath.sun(lat, lng)
+        compass.sunAz = if (alt > 2) az.toFloat() else Float.NaN
+    }
+
+    private val watchdog = object : Runnable {
+        override fun run() {
+            // لو الحساس وقف (يصير في بعض الجوالات): نعيد تشغيله لحاله
+            if (System.currentTimeMillis() - lastEvent > 2500) { registerSensors() }
+            updateSun()
+            compass.postDelayed(this, 3000)
+        }
+    }
+
+    private fun registerSensors() {
+        sm.unregisterListener(this)
+        val rv = sm.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR)
+            ?: sm.getDefaultSensor(Sensor.TYPE_GEOMAGNETIC_ROTATION_VECTOR)
+        useFallback = rv == null
+        if (rv != null) sm.registerListener(this, rv, SensorManager.SENSOR_DELAY_GAME)
+        else sm.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)?.let { sm.registerListener(this, it, SensorManager.SENSOR_DELAY_GAME) }
+        // المغناطيسي دايماً: نعرف منه هل البوصلة تحتاج معايرة أو فيه حديد قريب
+        val mag = sm.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD)
+        if (mag != null) sm.registerListener(this, mag, SensorManager.SENSOR_DELAY_GAME)
+        else if (rv == null) info.text = "جوالك ما فيه حساس بوصلة"
+        lastEvent = System.currentTimeMillis()
+    }
+
+    private fun recalibrate() {
+        smooth = Float.NaN
+        registerSensors()
+        android.app.AlertDialog.Builder(this)
+            .setTitle("معايرة البوصلة")
+            .setMessage("1) ابعد عن الحديد والمغناطيس (كفر مغناطيسي، سيارة، لابتوب، سماعات).\n2) حرّك الجوال في الهواء على شكل رقم 8 ببطء، 3 مرات، وأنت تقلبه.\n3) حطه مسطّح ولفّ ببطء.\n\n✅ تأكد بنفسك: لو الشمس طالعة، علامة ☀ لازم تكون على الشمس الحقيقية.")
+            .setPositiveButton("تمام", null).show()
+    }
+
     override fun onResume() {
         super.onResume()
-        val s = sm.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR)
-        if (s == null) { info.text = "جوالك ما فيه حساس بوصلة" ; return }
-        sm.registerListener(this, s, SensorManager.SENSOR_DELAY_GAME)
+        registerSensors()
+        compass.postDelayed(watchdog, 3000)
     }
 
     override fun onPause() {
         super.onPause()
+        compass.removeCallbacks(watchdog)
         sm.unregisterListener(this)
     }
 
     override fun onSensorChanged(e: SensorEvent) {
-        SensorManager.getRotationMatrixFromVector(rotR, e.values)
+        lastEvent = System.currentTimeMillis()
+        when (e.sensor.type) {
+            Sensor.TYPE_MAGNETIC_FIELD -> {
+                System.arraycopy(e.values, 0, magn, 0, 3); haveMag = true
+                magField = kotlin.math.sqrt(e.values[0] * e.values[0] + e.values[1] * e.values[1] + e.values[2] * e.values[2])
+                updateAccuracy()
+                if (!useFallback) return
+            }
+            Sensor.TYPE_ACCELEROMETER -> { System.arraycopy(e.values, 0, accel, 0, 3); haveAcc = true }
+        }
+        if (useFallback) {
+            if (!haveAcc || !haveMag) return
+            if (!SensorManager.getRotationMatrix(rotR, null, accel, magn)) return
+        } else {
+            if (e.sensor.type != Sensor.TYPE_ROTATION_VECTOR && e.sensor.type != Sensor.TYPE_GEOMAGNETIC_ROTATION_VECTOR) return
+            SensorManager.getRotationMatrixFromVector(rotR, e.values)
+            if (e.values.size > 4 && e.values[4] > 0) headingErr = Math.toDegrees(e.values[4].toDouble()).toFloat()
+        }
         // نراعي اتجاه الشاشة (مهم في الـ Fold: الشاشة الداخلية والخارجية مختلفة)
         val r = if (android.os.Build.VERSION.SDK_INT >= 30) display?.rotation ?: 0 else @Suppress("DEPRECATION") windowManager.defaultDisplay.rotation
         when (r) {
@@ -263,6 +396,11 @@ class QiblaActivity : Activity(), SensorEventListener {
             android.view.Surface.ROTATION_180 -> SensorManager.remapCoordinateSystem(rotR, SensorManager.AXIS_MINUS_X, SensorManager.AXIS_MINUS_Y, rot)
             android.view.Surface.ROTATION_270 -> SensorManager.remapCoordinateSystem(rotR, SensorManager.AXIS_MINUS_Y, SensorManager.AXIS_X, rot)
             else -> System.arraycopy(rotR, 0, rot, 0, 9)
+        }
+        // الجوال واقف (مو مسطّح)؟ نحسب الاتجاه من ظهر الجوال (الكاميرا) بدل ما يخرب
+        if (abs(rot[8]) < 0.55f) {
+            SensorManager.remapCoordinateSystem(rot, SensorManager.AXIS_X, SensorManager.AXIS_Z, upright)
+            System.arraycopy(upright, 0, rot, 0, 9)
         }
         SensorManager.getOrientation(rot, orient)
         val az = ((Math.toDegrees(orient[0].toDouble()).toFloat() + declination) + 360f) % 360f
@@ -290,9 +428,25 @@ class QiblaActivity : Activity(), SensorEventListener {
     }
 
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {
-        hint.text = if (accuracy <= SensorManager.SENSOR_STATUS_ACCURACY_LOW)
-            "⚠️ البوصلة تحتاج معايرة: حرّك الجوال على شكل رقم 8 في الهواء"
-        else "ضع الجوال مسطّح، ولفّ لين يصير السهم الذهبي فوق"
+        if (sensor?.type == Sensor.TYPE_MAGNETIC_FIELD) { magAcc = accuracy; updateAccuracy() }
+    }
+
+    private var lastAccText = ""
+    private fun updateAccuracy() {
+        val interference = magField < 22f || magField > 70f
+        val t = when {
+            interference -> "⚠️ فيه حديد أو مغناطيس قريب (${magField.toInt()} µT) — ابعد عنه أو شيل الكفر المغناطيسي"
+            magAcc <= SensorManager.SENSOR_STATUS_ACCURACY_LOW -> "⚠️ البوصلة تحتاج معايرة: حرّك الجوال على شكل رقم 8"
+            headingErr > 15 -> "دقة البوصلة ±${headingErr.toInt()}° — حرّك الجوال على شكل 8 لتحسينها"
+            headingErr > 0 -> "✅ البوصلة دقيقة (±${headingErr.toInt()}°)"
+            magAcc == SensorManager.SENSOR_STATUS_ACCURACY_MEDIUM -> "دقة البوصلة متوسطة — حرّك الجوال على شكل 8"
+            else -> "✅ البوصلة دقيقة"
+        }
+        if (t != lastAccText) {
+            lastAccText = t
+            accTv.text = t
+            accTv.setTextColor(if (t.startsWith("✅")) 0xFF7FE0A9.toInt() else 0xFFFFB27A.toInt())
+        }
     }
 
     private fun vibrate() {

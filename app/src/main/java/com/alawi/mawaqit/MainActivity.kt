@@ -676,6 +676,22 @@ class MainActivity : Activity() {
         }
         root.addView(quick, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).also { it.topMargin = dp(14) })
         root.addView(quick2, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).also { it.topMargin = dp(8) })
+        // 🕋 العمرة
+        val umrahTile = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(16), dp(14), dp(16), dp(14))
+            background = rounded(0xCC0F2E27.toInt(), 20f, 0x66D9B44A)
+            addView(tv("🕋", 30f, TEXT))
+            addView(LinearLayout(this@MainActivity).apply {
+                orientation = LinearLayout.VERTICAL; setPadding(dp(12), 0, dp(12), 0)
+                addView(tv("العمرة", 17f, GOLD, true))
+                addView(tv("صفة العمرة • أدعية كل شوط • معقّب الطواف والسعي", 12f, MUTED))
+            }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            addView(tv("‹", 26f, GOLD, true))
+            setOnClickListener { startActivity(Intent(this@MainActivity, UmrahActivity::class.java)) }
+            Press.apply(this)
+        }
+        root.addView(umrahTile, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).also { it.topMargin = dp(8) })
 
         // آية اليوم
         val (aS, aA) = AyahOfDay.pick(this)

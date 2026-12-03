@@ -59,11 +59,15 @@ class AdhanService : Service() {
         screenRx = object : android.content.BroadcastReceiver() {
             override fun onReceive(c: Context, i: Intent) {
                 if (System.currentTimeMillis() - hwSince < 3000) return   // نتجاهل إضاءة الشاشة لحظة بداية الأذان
-                Diag.log(c, "أوقفت الأذان بزر التشغيل")
+                Diag.log(c, if (i.action == "android.media.VOLUME_CHANGED_ACTION") "أوقفت الأذان بزر الصوت" else "أوقفت الأذان بزر التشغيل")
                 stopSelf()
             }
         }
-        val f = android.content.IntentFilter().apply { addAction(Intent.ACTION_SCREEN_OFF); addAction(Intent.ACTION_SCREEN_ON) }
+        val f = android.content.IntentFilter().apply {
+            addAction(Intent.ACTION_SCREEN_OFF); addAction(Intent.ACTION_SCREEN_ON)
+            // أي ضغطة على زر الصوت (حتى والشاشة مقفلة) — احتياط لو الجوال ما وصّلها لجلسة الوسائط
+            addAction("android.media.VOLUME_CHANGED_ACTION")
+        }
         if (Build.VERSION.SDK_INT >= 33) registerReceiver(screenRx, f, Context.RECEIVER_NOT_EXPORTED) else registerReceiver(screenRx, f)
     }
 
