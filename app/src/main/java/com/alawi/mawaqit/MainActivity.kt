@@ -105,6 +105,20 @@ class MainActivity : Activity() {
 
     private var shownLook: Look.Mode? = null
     private var updateBanner: TextView? = null
+    private var smartCard: LinearLayout? = null
+    private var smartKey = ""
+    private fun fillSmart() {
+        val c = smartCard ?: return
+        val t = try { Smart.now(this) } catch (e: Exception) { return }
+        if (t.title == smartKey) return
+        smartKey = t.title
+        c.removeAllViews()
+        c.addView(tv("🧠 مساعدك الآن", 12f, MUTED))
+        c.addView(tv("${t.icon} ${t.title}", 19f, GOLD, true))
+        c.addView(tv(t.text, 14f, TEXT).also { it.setLineSpacing(0f, 1.3f); it.setPadding(0, dp(4), 0, 0) })
+        if (t.action != null && t.run != null)
+            c.addView(button(t.action) { t.run.invoke(this) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).also { it.topMargin = dp(8) })
+    }
     private fun showUpdateBanner() {
         val b = updateBanner ?: return
         val v = Updater.readyVersion(this)
@@ -194,6 +208,7 @@ class MainActivity : Activity() {
         val lk = Look.effective(this)
         if (shownLook != null && shownLook != lk) { shownLook = lk; recreate(); return }
         shownLook = lk
+        fillSmart()
         val now = System.currentTimeMillis()
         val today = Times.forDay(this, 0, now)
         val (next, nextT) = Times.next(this, now)
@@ -676,6 +691,11 @@ class MainActivity : Activity() {
         }
         root.addView(quick, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).also { it.topMargin = dp(14) })
         root.addView(quick2, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).also { it.topMargin = dp(8) })
+        // 🧠 مساعدك الآن
+        smartCard = card()
+        root.addView(smartCard, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).also { it.topMargin = dp(8) })
+        fillSmart()
+
         // 🕋 العمرة
         val umrahTile = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
@@ -692,6 +712,21 @@ class MainActivity : Activity() {
             Press.apply(this)
         }
         root.addView(umrahTile, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).also { it.topMargin = dp(8) })
+        val zakatTile = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(16), dp(14), dp(16), dp(14))
+            background = rounded(0xCC0F2E27.toInt(), 20f, 0x66D9B44A)
+            addView(tv("💰", 30f, TEXT))
+            addView(LinearLayout(this@MainActivity).apply {
+                orientation = LinearLayout.VERTICAL; setPadding(dp(12), 0, dp(12), 0)
+                addView(tv("حاسبة الزكاة", 17f, GOLD, true))
+                addView(tv("النقود والذهب والفضة والتجارة • سعر الذهب مباشر", 12f, MUTED))
+            }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            addView(tv("‹", 26f, GOLD, true))
+            setOnClickListener { startActivity(Intent(this@MainActivity, ZakatActivity::class.java)) }
+            Press.apply(this)
+        }
+        root.addView(zakatTile, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).also { it.topMargin = dp(8) })
 
         // آية اليوم
         val (aS, aA) = AyahOfDay.pick(this)

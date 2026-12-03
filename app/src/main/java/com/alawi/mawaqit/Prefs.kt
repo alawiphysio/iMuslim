@@ -212,6 +212,11 @@ class Prefs(ctx: Context) {
 }
 
 object Fmt {
+    /** يحوّل الأرقام العربية/الفارسية إلى إنجليزية (للحساب) */
+    fun latinDigits(s: String): String = buildString {
+        for (ch in s) append(when (ch) { in '٠'..'٩' -> '0' + (ch - '٠'); in '۰'..'۹' -> '0' + (ch - '۰'); else -> ch })
+    }
+
     private val ar = Locale("ar")
     fun time(ms: Long): String = SimpleDateFormat("h:mm a", ar).format(Date(ms))
     fun date(ms: Long): String = SimpleDateFormat("EEEE d MMMM yyyy", ar).format(Date(ms))
