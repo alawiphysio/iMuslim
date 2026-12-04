@@ -1,0 +1,365 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-04T15:35:36Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 1249259763,
+  "bounds": {
+    "minlat": 21.3993046,
+    "minlon": 39.8660953,
+    "maxlat": 21.4312081,
+    "maxlon": 39.9068892
+  },
+  "geometry": [
+    { "lat": 21.3994101, "lon": 39.8984523 },
+    { "lat": 21.4010712, "lon": 39.9006045 },
+    { "lat": 21.4030539, "lon": 39.9020683 },
+    { "lat": 21.4041811, "lon": 39.9026101 },
+    { "lat": 21.4059366, "lon": 39.9026966 },
+    { "lat": 21.4069830, "lon": 39.9068892 },
+    { "lat": 21.4137404, "lon": 39.9051512 },
+    { "lat": 21.4190311, "lon": 39.9041239 },
+    { "lat": 21.4232928, "lon": 39.9044347 },
+    { "lat": 21.4271586, "lon": 39.9045946 },
+    { "lat": 21.4297284, "lon": 39.9010705 },
+    { "lat": 21.4312081, "lon": 39.8979977 },
+    { "lat": 21.4274503, "lon": 39.8910897 },
+    { "lat": 21.4269377, "lon": 39.8894959 },
+    { "lat": 21.4194545, "lon": 39.8917909 },
+    { "lat": 21.4186240, "lon": 39.8898537 },
+    { "lat": 21.4170991, "lon": 39.8906320 },
+    { "lat": 21.4166980, "lon": 39.8900541 },
+    { "lat": 21.4183324, "lon": 39.8875793 },
+    { "lat": 21.4211425, "lon": 39.8863422 },
+    { "lat": 21.4223750, "lon": 39.8815937 },
+    { "lat": 21.4211216, "lon": 39.8809921 },
+    { "lat": 21.4222987, "lon": 39.8774573 },
+    { "lat": 21.4250684, "lon": 39.8763739 },
+    { "lat": 21.4275426, "lon": 39.8727788 },
+    { "lat": 21.4262640, "lon": 39.8716931 },
+    { "lat": 21.4274650, "lon": 39.8695405 },
+    { "lat": 21.4224788, "lon": 39.8660953 },
+    { "lat": 21.4193257, "lon": 39.8708833 },
+    { "lat": 21.4171977, "lon": 39.8741364 },
+    { "lat": 21.4156953, "lon": 39.8753569 },
+    { "lat": 21.4146224, "lon": 39.8763883 },
+    { "lat": 21.4135412, "lon": 39.8778768 },
+    { "lat": 21.4125684, "lon": 39.8793449 },
+    { "lat": 21.4122631, "lon": 39.8801281 },
+    { "lat": 21.4123692, "lon": 39.8810371 },
+    { "lat": 21.4127840, "lon": 39.8824579 },
+    { "lat": 21.4122327, "lon": 39.8836757 },
+    { "lat": 21.4114843, "lon": 39.8844427 },
+    { "lat": 21.4105658, "lon": 39.8848763 },
+    { "lat": 21.4096525, "lon": 39.8853973 },
+    { "lat": 21.4091914, "lon": 39.8857602 },
+    { "lat": 21.4085955, "lon": 39.8863951 },
+    { "lat": 21.4080523, "lon": 39.8869539 },
+    { "lat": 21.4072166, "lon": 39.8878053 },
+    { "lat": 21.4063913, "lon": 39.8887810 },
+    { "lat": 21.4058439, "lon": 39.8896347 },
+    { "lat": 21.4053046, "lon": 39.8904742 },
+    { "lat": 21.4046084, "lon": 39.8916209 },
+    { "lat": 21.4040934, "lon": 39.8925780 },
+    { "lat": 21.4036339, "lon": 39.8935853 },
+    { "lat": 21.4032903, "lon": 39.8942676 },
+    { "lat": 21.4029113, "lon": 39.8949515 },
+    { "lat": 21.4026568, "lon": 39.8952682 },
+    { "lat": 21.4020823, "lon": 39.8959364 },
+    { "lat": 21.4013040, "lon": 39.8967013 },
+    { "lat": 21.4007945, "lon": 39.8971164 },
+    { "lat": 21.4001760, "lon": 39.8975853 },
+    { "lat": 21.3993046, "lon": 39.8982498 },
+    { "lat": 21.3994101, "lon": 39.8984523 }
+  ],
+  "tags": {
+    "area": "yes",
+    "name": "منى",
+    "name:ar": "منى",
+    "name:en": "Mina",
+    "road_marking": "road"
+  }
+},
+{
+  "type": "way",
+  "id": 1377422823,
+  "bounds": {
+    "minlat": 21.3331892,
+    "minlon": 39.9561698,
+    "maxlat": 21.3793226,
+    "maxlon": 39.9970903
+  },
+  "geometry": [
+    { "lat": 21.3695977, "lon": 39.9773800 },
+    { "lat": 21.3761499, "lon": 39.9826889 },
+    { "lat": 21.3782040, "lon": 39.9852638 },
+    { "lat": 21.3793226, "lon": 39.9866656 },
+    { "lat": 21.3771534, "lon": 39.9899693 },
+    { "lat": 21.3763054, "lon": 39.9912909 },
+    { "lat": 21.3674582, "lon": 39.9905980 },
+    { "lat": 21.3649751, "lon": 39.9898635 },
+    { "lat": 21.3653071, "lon": 39.9881482 },
+    { "lat": 21.3645777, "lon": 39.9872851 },
+    { "lat": 21.3623821, "lon": 39.9871238 },
+    { "lat": 21.3610123, "lon": 39.9882060 },
+    { "lat": 21.3579478, "lon": 39.9928825 },
+    { "lat": 21.3563638, "lon": 39.9942318 },
+    { "lat": 21.3546853, "lon": 39.9951724 },
+    { "lat": 21.3495338, "lon": 39.9965037 },
+    { "lat": 21.3472738, "lon": 39.9969318 },
+    { "lat": 21.3459372, "lon": 39.9970903 },
+    { "lat": 21.3444054, "lon": 39.9970858 },
+    { "lat": 21.3418877, "lon": 39.9963221 },
+    { "lat": 21.3404027, "lon": 39.9955882 },
+    { "lat": 21.3392462, "lon": 39.9947035 },
+    { "lat": 21.3382420, "lon": 39.9936124 },
+    { "lat": 21.3367177, "lon": 39.9911417 },
+    { "lat": 21.3363585, "lon": 39.9901304 },
+    { "lat": 21.3353732, "lon": 39.9835979 },
+    { "lat": 21.3357169, "lon": 39.9811298 },
+    { "lat": 21.3343626, "lon": 39.9762420 },
+    { "lat": 21.3343495, "lon": 39.9735835 },
+    { "lat": 21.3331892, "lon": 39.9703003 },
+    { "lat": 21.3351444, "lon": 39.9666153 },
+    { "lat": 21.3456610, "lon": 39.9561698 },
+    { "lat": 21.3500997, "lon": 39.9609418 },
+    { "lat": 21.3523336, "lon": 39.9642624 },
+    { "lat": 21.3540982, "lon": 39.9680279 },
+    { "lat": 21.3591488, "lon": 39.9735006 },
+    { "lat": 21.3695977, "lon": 39.9773800 }
+  ],
+  "tags": {
+    "addr:city": "Mecca",
+    "addr:street": "Arafat, Mecca",
+    "alt_name": "`Arafat",
+    "int_name": "Arafat",
+    "landuse": "religious",
+    "loc_name": "‘Arafāt",
+    "name": "عرفات",
+    "name:ar": "عرفات",
+    "name:de": "Arafat",
+    "name:en": "Arafat",
+    "name:fa": "عرفات",
+    "name:fr": "Arafat",
+    "name:tr": "Arafat",
+    "reg_name": "Arafāt",
+    "religion": "muslim",
+    "wikidata": "Q16912386"
+  }
+},
+{
+  "type": "relation",
+  "id": 12790673,
+  "bounds": {
+    "minlat": 21.4215950,
+    "minlon": 39.8267195,
+    "maxlat": 21.4254824,
+    "maxlon": 39.8277915
+  },
+  "tags": {
+    "building:colour": "#897e62",
+    "building:levels": "3",
+    "building:levels:roof": "1",
+    "building:levels:underground": "1",
+    "building:material": "marble",
+    "building:part": "yes",
+    "height": "30",
+    "name": "المسعى",
+    "name:ar": "المسعى",
+    "name:en": "Al Masaa",
+    "name:ml": "അൽ മസാഅ",
+    "name:ur": "مسعی",
+    "roof:colour": "#fafafa",
+    "type": "multipolygon",
+    "wikidata": "Q900671"
+  }
+},
+{
+  "type": "relation",
+  "id": 19262579,
+  "bounds": {
+    "minlat": 21.3827137,
+    "minlon": 39.8494960,
+    "maxlat": 21.4072960,
+    "maxlon": 39.8749180
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "السنابل",
+    "name:ar": "السنابل",
+    "name:en": "As Sanabel",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 19262632,
+  "bounds": {
+    "minlat": 21.3083100,
+    "minlon": 39.8506220,
+    "maxlat": 21.3626250,
+    "maxlon": 39.9422550
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "العوالي",
+    "name:ar": "العوالي",
+    "name:en": "Al Awaly",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 19262634,
+  "bounds": {
+    "minlat": 21.3537460,
+    "minlon": 39.8268506,
+    "maxlat": 21.3944860,
+    "maxlon": 39.8669640
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "الهجرة",
+    "name:ar": "الهجرة",
+    "name:en": "Al Hijrah",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 19262641,
+  "bounds": {
+    "minlat": 21.3579590,
+    "minlon": 39.8525520,
+    "maxlat": 21.3944860,
+    "maxlon": 39.8956060
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "النسيم",
+    "name:ar": "النسيم",
+    "name:en": "Al Naseem",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 19262642,
+  "bounds": {
+    "minlat": 21.3840120,
+    "minlon": 39.8587980,
+    "maxlat": 21.4108010,
+    "maxlon": 39.8969510
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "الجامعة",
+    "name:ar": "الجامعة",
+    "name:en": "Al Jamiah",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 19262643,
+  "bounds": {
+    "minlat": 21.4034730,
+    "minlon": 39.8410902,
+    "maxlat": 21.4274060,
+    "maxlon": 39.8685740
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "العزيزية",
+    "name:ar": "العزيزية",
+    "name:en": "Al Aziziyah",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 19262644,
+  "bounds": {
+    "minlat": 21.3914030,
+    "minlon": 39.8651590,
+    "maxlat": 21.4219370,
+    "maxlon": 39.8984340
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "المرسلات",
+    "name:ar": "المرسلات",
+    "name:en": "Al Mursalat",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 19262645,
+  "bounds": {
+    "minlat": 21.3261830,
+    "minlon": 39.8598480,
+    "maxlat": 21.4583350,
+    "maxlon": 40.0121890
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "المشاعر المقدسة",
+    "name:ar": "المشاعر المقدسة",
+    "name:en": "Al Mashaeir Al Muqadasa",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 19262658,
+  "bounds": {
+    "minlat": 21.4217773,
+    "minlon": 39.8333950,
+    "maxlat": 21.4327200,
+    "maxlon": 39.8619560
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "الروضة",
+    "name:ar": "الروضة",
+    "name:en": "Ar Rawdah",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 19262659,
+  "bounds": {
+    "minlat": 21.4295970,
+    "minlon": 39.8547570,
+    "maxlat": 21.4611423,
+    "maxlon": 39.8970693
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "العدل",
+    "name:ar": "العدل",
+    "name:en": "Al Adel",
+    "type": "boundary"
+  }
+}
+
+  ]
+}
