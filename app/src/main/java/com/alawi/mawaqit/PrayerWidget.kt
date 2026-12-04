@@ -57,10 +57,12 @@ class PrayerWidget : AppWidgetProvider() {
             val ids = mgr.getAppWidgetIds(ComponentName(ctx, PrayerWidget::class.java)) ?: IntArray(0)
             val small = mgr.getAppWidgetIds(ComponentName(ctx, CompactWidget::class.java)) ?: IntArray(0)
             val bars = mgr.getAppWidgetIds(ComponentName(ctx, BarWidget::class.java)) ?: IntArray(0)
+            val bigs = mgr.getAppWidgetIds(ComponentName(ctx, BigWidget::class.java)) ?: IntArray(0)
+            if (bigs.isNotEmpty()) try { mgr.updateAppWidget(bigs, buildBig(ctx, System.currentTimeMillis())) } catch (e: Exception) { }
             if (bars.isNotEmpty()) {
                 try { mgr.updateAppWidget(bars, buildBar(ctx, System.currentTimeMillis())) } catch (e: Exception) { }
             }
-            if (ids.isEmpty() && small.isEmpty() && bars.isEmpty()) {
+            if (ids.isEmpty() && small.isEmpty() && bars.isEmpty() && bigs.isEmpty()) {
                 cancelMinuteTick(ctx)
                 return
             }
@@ -74,6 +76,22 @@ class PrayerWidget : AppWidgetProvider() {
                 try { mgr.updateAppWidget(small, buildSmall(ctx, now, wDp)) } catch (e: Exception) { }
             }
             scheduleMinuteTick(ctx, now)
+        }
+
+        /** الكبيرة: للشاشة الخارجية في الـ Fold */
+        private fun buildBig(ctx: Context, now: Long): RemoteViews {
+            val st = Times.state(ctx, now)
+            val rv = RemoteViews(ctx.packageName, R.layout.widget_big)
+            val name = st.prayer.displayName(st.adhanT)
+            rv.setTextViewText(R.id.g_name, if (st.iqamaPhase) "إقامة $name" else name)
+            rv.setTextViewText(R.id.g_time, if (st.iqamaPhase) "الإقامة ${Fmt.time(st.iqamaT)}" else "الأذان ${Fmt.time(st.adhanT)}")
+            val left = (st.target - now).coerceAtLeast(0L)
+            rv.setChronometer(R.id.g_count, android.os.SystemClock.elapsedRealtime() + left, null, true)
+            rv.setChronometerCountDown(R.id.g_count, true)
+            rv.setProgressBar(R.id.g_bar, 1000, (st.progress * 1000).toInt().coerceIn(0, 1000), false)
+            rv.setOnClickPendingIntent(R.id.g_root, PendingIntent.getActivity(ctx, 13, Intent(ctx, MainActivity::class.java),
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
+            return rv
         }
 
         /** الشريط: عدّ تنازلي حيّ بالساعات والدقائق والثواني + شريط تقدّم */
@@ -231,4 +249,8 @@ class BarWidget : AppWidgetProvider() {
     override fun onAppWidgetOptionsChanged(ctx: Context, mgr: AppWidgetManager, id: Int, newOptions: Bundle?) {
         PrayerWidget.updateAll(ctx)
     }
+}
+
+class BigWidget : AppWidgetProvider() {
+    override fun onUpdate(ctx: Context, mgr: AppWidgetManager, ids: IntArray) { PrayerWidget.updateAll(ctx); Scheduler.scheduleNext(ctx) }
 }

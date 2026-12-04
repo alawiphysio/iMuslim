@@ -81,6 +81,13 @@
                 android:resource="@xml/prayer_widget_info" />
         </receiver>
 
+        <receiver android:name=".BigWidget" android:exported="true" android:label="@string/big_widget">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/big_widget_info" />
+        </receiver>
+
         <receiver android:name=".BarWidget" android:exported="true" android:label="@string/bar_widget">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -126,6 +133,18 @@
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize" />
         <activity android:name=".ZakatActivity" android:exported="false" android:windowSoftInputMode="adjustResize"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize" />
+        <activity android:name=".HifzActivity" android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize" />
+        <activity android:name=".QuranSearchActivity" android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize" />
+        <activity android:name=".KhatmaPlanActivity" android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize" />
+        <activity android:name=".KidsActivity" android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize" />
+        <activity android:name=".OccasionsActivity" android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize" />
+        <activity android:name=".LifeDuasActivity" android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize" />
         <activity android:name=".HajjActivity" android:exported="false"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize" />
         <activity android:name=".QadaActivity" android:exported="false"
@@ -144,6 +163,7 @@
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
 
+        <service android:name=".AdhkarAudioService" android:exported="false" android:foregroundServiceType="mediaPlayback" />
         <service
             android:name=".AdhanService"
             android:exported="false"

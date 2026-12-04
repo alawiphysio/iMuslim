@@ -72,7 +72,9 @@ class AlarmReceiver : BroadcastReceiver() {
                         Notifier.reminder(ctx, 210, title, "اضغط لقراءتها والاستماع لها",
                             Intent(ctx, AdhkarReaderActivity::class.java).putExtra("cat", cat),
                             if (ev.type == EvType.AFTER_PRAYER) prayedActions(ctx, p, t, 210) else emptyList())
-                        speech.add(say); speechTitle = title; speechPrayer = p
+                        // 🎧 الأذكار الصوتية التلقائية: تنطلق لحالها بصوت القارئ بدل التذكير الصوتي
+                        if (ev.type != EvType.AFTER_PRAYER && AdhkarAudio.auto(ctx)) AdhkarAudio.start(ctx, cat, title.drop(2).trim())
+                        else { speech.add(say); speechTitle = title; speechPrayer = p }
                     }
                     EvType.MOSQUE_START -> Mosque.start(ctx)
                     EvType.MOSQUE_END -> Mosque.end(ctx)

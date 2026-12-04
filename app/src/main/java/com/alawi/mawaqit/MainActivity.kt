@@ -714,9 +714,21 @@ class MainActivity : Activity() {
             tool("🕋", "العمرة", "الصفة • أدعية الأشواط • المعقّب") { startActivity(Intent(this, UmrahActivity::class.java)) },
             tool("⛺", "الحج", "يوماً بيوم • رمي الجمرات") { startActivity(Intent(this, HajjActivity::class.java)) },
             tool("💰", "الزكاة", "حاسبة بسعر الذهب المباشر") { startActivity(Intent(this, ZakatActivity::class.java)) },
-            tool("🕰️", "قضاء الفوائت", "عدّاد الصلوات الفائتة") { startActivity(Intent(this, QadaActivity::class.java)) }
+            tool("🕰️", "قضاء الفوائت", "عدّاد الصلوات الفائتة") { startActivity(Intent(this, QadaActivity::class.java)) },
+            tool("🧠", "مساعد الحفظ", "تكرار الآية واختبار") { startActivity(Intent(this, HifzActivity::class.java)) },
+            tool("🔍", "البحث في القرآن", "بالكلمة وبدون تشكيل") { startActivity(Intent(this, QuranSearchActivity::class.java)) },
+            tool("📅", "ختمة بتاريخ", "ورد يومي ذكي") { startActivity(Intent(this, KhatmaPlanActivity::class.java)) },
+            tool("👶", "ركن الأطفال", "قصار السور والنجوم") { startActivity(Intent(this, KidsActivity::class.java)) },
+            tool("🤲", "أدعية المواقف", "السفر، الكرب، المرض…") { startActivity(Intent(this, LifeDuasActivity::class.java)) },
+            tool("🌙", "المناسبات", "رمضان والعيدين وعرفة") { startActivity(Intent(this, OccasionsActivity::class.java)) },
+            tool("🕌", "أقرب مسجد", "على الخريطة") { NearMosque.open(this) },
+            tool("🎧", "أذكار بالصوت", "الصباح والمساء الآن") {
+                val hr = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
+                AdhkarAudio.start(this, Adhkar.MORNING_EVENING, if (hr < 12) "أذكار الصباح" else "أذكار المساء")
+                toast("🎧 بدأت الأذكار بالصوت — توقفها من الإشعار")
+            }
         )
-        for (r in 0 until 2) {
+        for (r in 0 until tools.size / 2) {
             val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
             for (c in 0 until 2) row.addView(tools[r * 2 + c], LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f).also { if (c == 0) it.marginEnd = dp(8) })
             root.addView(row, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).also { it.topMargin = dp(8) })
@@ -781,6 +793,9 @@ class MainActivity : Activity() {
             LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         hisn.addView(hRow2)
         hisn.addView(switch("ذكّرني بأذكار الصباح والمساء", prefs.adhkarRemind) { prefs.adhkarRemind = it; reschedule() })
+        hisn.addView(switch("🎧 شغّل أذكار الصباح والمساء بالصوت تلقائياً (بعد الفجر والعصر بـ 20 دقيقة)", AdhkarAudio.auto(this)) {
+            AdhkarAudio.setAuto(this, it); if (it && !prefs.adhkarRemind) { prefs.adhkarRemind = true }; reschedule()
+        })
         hisn.addView(switch("ذكّرني بالأذكار بعد كل صلاة", prefs.afterPrayerRemind) { prefs.afterPrayerRemind = it; reschedule() })
         root.addView(hisn)
 

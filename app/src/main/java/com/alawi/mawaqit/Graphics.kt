@@ -489,6 +489,7 @@ class KenBurnsFrame(ctx: Context, radiusDp: Float = 24f) : android.widget.FrameL
         }
     }
     override fun onDetachedFromWindow() { anim?.cancel(); super.onDetachedFromWindow() }
+    override fun onWindowVisibilityChanged(v: Int) { super.onWindowVisibilityChanged(v); anim?.let { if (v == VISIBLE) it.resume() else it.pause() } }
 }
 
 class SkyView(ctx: Context, private val photoRes: Int = -1) : View(ctx) {
@@ -573,6 +574,8 @@ class SkyView(ctx: Context, private val photoRes: Int = -1) : View(ctx) {
 
     override fun onAttachedToWindow() { super.onAttachedToWindow(); anim.start() }
     override fun onDetachedFromWindow() { anim.cancel(); super.onDetachedFromWindow() }
+    // توفير البطارية: نوقف الحركة لما الشاشة مو ظاهرة
+    override fun onWindowVisibilityChanged(v: Int) { super.onWindowVisibilityChanged(v); if (v == View.VISIBLE) { if (anim.isPaused) anim.resume() else if (!anim.isStarted) anim.start() } else anim.pause() }
 
     override fun onDraw(c: Canvas) {
         c.drawRect(0f, 0f, width.toFloat(), height.toFloat(), bgPaint)
@@ -641,6 +644,8 @@ class MoonView(ctx: Context) : View(ctx) {
 
     override fun onAttachedToWindow() { super.onAttachedToWindow(); anim.start() }
     override fun onDetachedFromWindow() { anim.cancel(); super.onDetachedFromWindow() }
+    // توفير البطارية: نوقف الحركة لما الشاشة مو ظاهرة
+    override fun onWindowVisibilityChanged(v: Int) { super.onWindowVisibilityChanged(v); if (v == View.VISIBLE) { if (anim.isPaused) anim.resume() else if (!anim.isStarted) anim.start() } else anim.pause() }
 
     override fun onDraw(c: Canvas) {
         val s = min(width, height).toFloat()
@@ -665,6 +670,8 @@ class RingView(ctx: Context) : View(ctx) {
     }
     override fun onAttachedToWindow() { super.onAttachedToWindow(); breath.start() }
     override fun onDetachedFromWindow() { breath.cancel(); super.onDetachedFromWindow() }
+    // توفير البطارية: نوقف الحركة لما الشاشة مو ظاهرة
+    override fun onWindowVisibilityChanged(v: Int) { super.onWindowVisibilityChanged(v); if (v == View.VISIBLE) { if (breath.isPaused) breath.resume() else if (!breath.isStarted) breath.start() } else breath.pause() }
 
     init { setLayerType(LAYER_TYPE_SOFTWARE, null) } // عشان التوهج BlurMaskFilter
 
