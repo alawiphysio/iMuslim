@@ -1,16 +1,3907 @@
-# 502 Gateway Timeout
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-04T15:34:36Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
 
-This Overpass API server is currently at capacity. All query workers are busy
-and the request queue is full.
+{
+  "type": "node",
+  "id": 1482558855,
+  "lat": 21.4042121,
+  "lon": 39.8921974,
+  "tags": {
+    "name": "محطة منى رقم 2",
+    "name:ar": "محطة منى رقم 2",
+    "name:en": "Mina Station 2",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1655978243,
+  "lat": 21.3414507,
+  "lon": 39.9687975,
+  "tags": {
+    "name": "محطة عرفات رقم 2",
+    "name:ar": "محطة عرفات رقم 2",
+    "name:en": "Arafat 2",
+    "public_transport": "stop_position",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1655978309,
+  "lat": 21.3832784,
+  "lon": 39.9069322,
+  "tags": {
+    "name": "محطة مزدلفة رقم 2",
+    "name:ar": "محطة مزدلفة رقم 2",
+    "name:en": "Muzdalifah Station 2",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1655978325,
+  "lat": 21.3914015,
+  "lon": 39.9001704,
+  "tags": {
+    "name": "محطة مزدلفة رقم 3",
+    "name:ar": "محطة مزدلفة رقم 3",
+    "name:en": "Muzdalifah Station 3",
+    "name:tr": "Müzdelife Tren İstasyonu ( 3 )",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1655978330,
+  "lat": 21.3995990,
+  "lon": 39.8978662,
+  "tags": {
+    "name": "محطة منى رقم 1",
+    "name:ar": "محطة منى رقم 1",
+    "name:en": "Mina Station 1",
+    "public_transport": "stop_position",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1655978423,
+  "lat": 21.3462078,
+  "lon": 39.9609896,
+  "tags": {
+    "name": "محطة عرفات رقم 3",
+    "name:ar": "محطة عرفات رقم 3",
+    "name:en": "Arafat 3",
+    "public_transport": "stop_position",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1655978439,
+  "lat": 21.4184155,
+  "lon": 39.8706879,
+  "tags": {
+    "name": "قطار المشاعر - محطة منى 3 - الجمرات",
+    "name:ar": "قطار المشاعر - محطة منى 3 - الجمرات",
+    "name:en": "Jamarat (Mina Station 3)",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1655978491,
+  "lat": 21.3369588,
+  "lon": 39.9749764,
+  "tags": {
+    "name": "محطة عرفات رقم 1",
+    "name:ar": "محطة عرفات رقم 1",
+    "name:en": "Arafat 1",
+    "public_transport": "stop_position",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1655978540,
+  "lat": 21.3789485,
+  "lon": 39.9176986,
+  "tags": {
+    "name": "محطة مزدلفة رقم 1",
+    "name:ar": "محطة مزدلفة رقم 1",
+    "name:en": "Muzdalifah Station 1",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2957523720,
+  "lat": 21.4183490,
+  "lon": 39.8706331,
+  "tags": {
+    "name": "قطار المشاعر - محطة منى 3 - الجمرات",
+    "name:ar": "قطار المشاعر - محطة منى 3 - الجمرات",
+    "name:en": "Jamarat (Mina Station 3)",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4144223248,
+  "lat": 21.4199079,
+  "lon": 39.8741791,
+  "tags": {
+    "alt_name": "Al-Ula Jamarah",
+    "historic": "monument",
+    "name": "الجمرة الصغرى",
+    "name:ar": "الجمرة الصغرى",
+    "name:en": "Small Jamarah",
+    "name:ku": "Îblîse Biçûk",
+    "name:tr": "Küçük Şeytan"
+  }
+},
+{
+  "type": "node",
+  "id": 4144223249,
+  "lat": 21.4207404,
+  "lon": 39.8729996,
+  "tags": {
+    "alt_name": "Al Wusta Jamarah",
+    "historic": "monument",
+    "name": "الجمرة الوسطى",
+    "name:ar": "الجمرة الوسطى",
+    "name:en": "Middle Jamarah",
+    "name:ku": "Îblîse Nave",
+    "name:tr": "Orta Şeytan"
+  }
+},
+{
+  "type": "node",
+  "id": 4144223250,
+  "lat": 21.4216493,
+  "lon": 39.8709424,
+  "tags": {
+    "alt_name": "Al-Aqaba Jamarah",
+    "historic": "monument",
+    "name": "الجمرة الكبرى",
+    "name:ar": "الجمرة الكبرى",
+    "name:en": "Big Jamarah",
+    "name:ku": "Îblîse Mezin",
+    "name:tr": "Büyük Şeytan"
+  }
+},
+{
+  "type": "node",
+  "id": 4534822205,
+  "lat": 21.4044709,
+  "lon": 39.8912638,
+  "tags": {
+    "level": "1",
+    "name": "محطة منى رقم 2",
+    "name:ar": "محطة منى رقم 2",
+    "name:en": "Mina Station 2",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4534822206,
+  "lat": 21.3991802,
+  "lon": 39.8978933,
+  "tags": {
+    "level": "1",
+    "name": "محطة منى رقم 1",
+    "name:ar": "محطة منى رقم 1",
+    "name:en": "Mina Station 1",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4534824625,
+  "lat": 21.3905913,
+  "lon": 39.9004901,
+  "tags": {
+    "level": "1",
+    "name": "محطة مزدلفة رقم 3",
+    "name:ar": "محطة مزدلفة رقم 3",
+    "name:en": "Muzdalifah Station 3",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4534834974,
+  "lat": 21.3830287,
+  "lon": 39.9067503,
+  "tags": {
+    "level": "1",
+    "name": "محطة مزدلفة رقم 2",
+    "name:ar": "محطة مزدلفة رقم 2",
+    "name:en": "Muzdalifah Station 2",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4534838647,
+  "lat": 21.3789163,
+  "lon": 39.9179715,
+  "tags": {
+    "level": "1",
+    "name": "محطة مزدلفة رقم 1",
+    "name:ar": "محطة مزدلفة رقم 1",
+    "name:en": "Muzdalifah Station 1",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4534849994,
+  "lat": 21.3527385,
+  "lon": 39.9732195,
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "مستشفى نمرة",
+    "name:ar": "مستشفى نمرة",
+    "name:ku": "Nexweşxaneya Namîra",
+    "name:tr": "Namira Hastanesi"
+  }
+},
+{
+  "type": "node",
+  "id": 4534855978,
+  "lat": 21.3485638,
+  "lon": 39.9755851,
+  "tags": {
+    "name": "وزارة الحج والعمرة بمشعر عرفة",
+    "name:ar": "وزارة الحج والعمرة بمشعر عرفة",
+    "name:en": "Ministry Omra and Hadsch Bmhar Arafa",
+    "office": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 4534861098,
+  "lat": 21.3458300,
+  "lon": 39.9612224,
+  "tags": {
+    "name": "محطة عرفات رقم 3",
+    "name:ar": "محطة عرفات رقم 3",
+    "name:en": "Arafat 3",
+    "railway": "station",
+    "station": "subway"
+  }
+},
+{
+  "type": "node",
+  "id": 4534861099,
+  "lat": 21.3414840,
+  "lon": 39.9690282,
+  "tags": {
+    "name": "محطة عرفات رقم 2",
+    "name:ar": "محطة عرفات رقم 2",
+    "name:en": "Arafat 2",
+    "railway": "station",
+    "station": "subway"
+  }
+},
+{
+  "type": "node",
+  "id": 4534861100,
+  "lat": 21.3369021,
+  "lon": 39.9754184,
+  "tags": {
+    "name": "محطة عرفات رقم 1",
+    "name:ar": "محطة عرفات رقم 1",
+    "name:en": "Arafat 1",
+    "railway": "station",
+    "station": "subway"
+  }
+},
+{
+  "type": "node",
+  "id": 4543956102,
+  "lat": 21.3863464,
+  "lon": 39.9151466,
+  "tags": {
+    "GNS:dsg_code": "AREA",
+    "GNS:dsg_name": "area",
+    "GNS:id": "-3092419",
+    "int_name": "Al Muzdalifah",
+    "name": "مزدلفة",
+    "name:ar": "مزدلفة",
+    "name:en": "Al Muzdalifah",
+    "name:fr": "Al Muzdalifah",
+    "name:tr": "Müzdelife",
+    "place": "suburb",
+    "wikidata": "Q1788735",
+    "wikipedia": "en:Muzdalifah"
+  }
+},
+{
+  "type": "node",
+  "id": 4562391840,
+  "lat": 21.4253183,
+  "lon": 39.8273872,
+  "tags": {
+    "entrance": "main",
+    "level": "0",
+    "name": "باب المروة - 25",
+    "name:ar": "باب المروة - 25",
+    "name:en": "Bab Al Marwah 25",
+    "ref": "25",
+    "short_name:ar": "باب المروة"
+  }
+},
+{
+  "type": "node",
+  "id": 4589923995,
+  "lat": 21.4217996,
+  "lon": 39.8274307,
+  "tags": {
+    "name": "الصفا",
+    "name:ar": "الصفا",
+    "name:de": "As-Safa",
+    "name:en": "As Safa",
+    "name:es": "Asafa",
+    "name:fr": "Safâ",
+    "name:ml": "അൽ-സഫ",
+    "name:tk": "Sapa",
+    "name:tr": "Safa",
+    "name:ur": "الصفا",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 4589923996,
+  "lat": 21.4251754,
+  "lon": 39.8271276,
+  "tags": {
+    "GNS:dsg_code": "HLL",
+    "GNS:dsg_name": "hill",
+    "GNS:id": "-3092252",
+    "alt_name:ur": "المروہ",
+    "name": "المروة",
+    "name:ar": "المروة",
+    "name:de": "Al-Marwa",
+    "name:en": "Al Marwa",
+    "name:es": "Almarwa",
+    "name:fr": "Al Marwa",
+    "name:ml": "അൽ-മർവ",
+    "name:tk": "Merwe",
+    "name:tr": "Merve",
+    "name:ur": "مروہ",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 4853503310,
+  "lat": 21.4051802,
+  "lon": 39.8884633,
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Mina Al-Jisr Hospital",
+    "name:en": "Mina Al-Jisr Hospital"
+  }
+},
+{
+  "type": "node",
+  "id": 4900636561,
+  "lat": 21.4225173,
+  "lon": 39.8262411,
+  "tags": {
+    "access": "no",
+    "automatic_door": "no",
+    "door": "hinged",
+    "entrance": "yes",
+    "height": "5.4",
+    "min_height": "2.22",
+    "name": "باب الكعبة",
+    "name:en": "Bab al Kaaba",
+    "name:ml": "ബാബ് അൽ കഅബ",
+    "width": "1.9",
+    "wikidata": "Q16122214",
+    "wikipedia": "ar:باب الكعبة"
+  }
+},
+{
+  "type": "node",
+  "id": 4927525721,
+  "lat": 21.4144082,
+  "lon": 39.8633172,
+  "tags": {
+    "addr:street": "Al Masjid Al Haram Road",
+    "name": "منى كونكورد",
+    "name:ar": "منى كونكورد",
+    "name:en": "Mina concord",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 5070328470,
+  "lat": 21.3979401,
+  "lon": 39.9016422,
+  "tags": {
+    "amenity": "doctors",
+    "name": "مركز صحي منى 5",
+    "name:ar": "مركز صحي منى 5",
+    "name:en": "Health Center 5"
+  }
+},
+{
+  "type": "node",
+  "id": 5070329988,
+  "lat": 21.3955592,
+  "lon": 39.9012271,
+  "tags": {
+    "amenity": "doctors",
+    "name": "مركز صحي منى 13",
+    "name:ar": "مركز صحي منى 13",
+    "name:en": "Health Center 13"
+  }
+},
+{
+  "type": "node",
+  "id": 5070331988,
+  "lat": 21.3975479,
+  "lon": 39.9047559,
+  "tags": {
+    "amenity": "doctors",
+    "name": "مركز صحي منى 18",
+    "name:ar": "مركز صحي منى 18",
+    "name:en": "Health Center 18"
+  }
+},
+{
+  "type": "node",
+  "id": 5070367192,
+  "lat": 21.4173287,
+  "lon": 39.8823066,
+  "tags": {
+    "amenity": "doctors",
+    "healthcare": "doctor",
+    "name": "مركز صحي منى 16",
+    "name:ar": "مركز صحي منى 16",
+    "name:en": "Red Crescent Ambulance Station 16"
+  }
+},
+{
+  "type": "node",
+  "id": 5073906021,
+  "lat": 21.4180672,
+  "lon": 39.8816109,
+  "tags": {
+    "addr:street": "Street-204",
+    "name": "مخيم ليبيا 73 في منى",
+    "name:ar": "مخيم ليبيا 73 في منى",
+    "name:en": "Camp of libya in Mina",
+    "tourism": "camp_pitch"
+  }
+},
+{
+  "type": "node",
+  "id": 5075107625,
+  "lat": 21.3374389,
+  "lon": 39.9876106,
+  "tags": {
+    "name": "خيمة عرفات",
+    "name:ar": "خيمة عرفات",
+    "tourism": "camp_pitch"
+  }
+},
+{
+  "type": "node",
+  "id": 5075107626,
+  "lat": 21.4228825,
+  "lon": 39.8978536,
+  "tags": {
+    "name": "حيمة منى",
+    "name:ar": "حيمة منى",
+    "tourism": "camp_pitch"
+  }
+},
+{
+  "type": "node",
+  "id": 5077756747,
+  "lat": 21.4214427,
+  "lon": 39.8241747,
+  "tags": {
+    "amenity": "library",
+    "name": "مكتبة المسجد الحرام",
+    "name:ar": "مكتبة المسجد الحرام",
+    "name:cy": "Llyfrgell al-Masjid al-Haram",
+    "name:en": "Library al-Masjid al-Haram - Top Floor",
+    "name:tk": "Mesjid-il Haram Kitaphanasy",
+    "name:tr": "Mescid-il Haram Kütüphanesi",
+    "opening_hours": "Mo-Su 07:30-12:30 open \"male only\", Sa 16:00-20:00 open \"female only\", Th 16:00-20:00 open \"female only\"; PH off",
+    "wikidata": "Q111162711"
+  }
+},
+{
+  "type": "node",
+  "id": 5800356854,
+  "lat": 21.4294128,
+  "lon": 39.8296160,
+  "tags": {
+    "highway": "bus_stop",
+    "name": "Terminal Syeb Amir"
+  }
+},
+{
+  "type": "node",
+  "id": 5840367785,
+  "lat": 21.4178470,
+  "lon": 39.8867408,
+  "tags": {
+    "highway": "bus_stop",
+    "name": "مخيم حجاج تونس 2 بمنى"
+  }
+},
+{
+  "type": "node",
+  "id": 5848532004,
+  "lat": 21.4239484,
+  "lon": 39.8729253,
+  "tags": {
+    "amenity": "police",
+    "name": "قيادة التحريات والبحث الجنائي بمنى",
+    "name:ar": "قيادة التحريات والبحث الجنائي بمنى"
+  }
+},
+{
+  "type": "node",
+  "id": 5875608248,
+  "lat": 21.4219419,
+  "lon": 39.8264354,
+  "tags": {
+    "direction": "forward",
+    "information": "guidepost",
+    "level": "-1",
+    "name": "باب الصفا",
+    "name:ar": "باب الصفا",
+    "name:de": "Tor As-Safa",
+    "name:en": "As-Safa Gate",
+    "name:es": "Puerta de Asafa",
+    "name:ml": "ബാബ് അൽ സഫ",
+    "name:tk": "Sapa Gapysy",
+    "name:tr": "Safa Kapısı",
+    "name:ur": "باب الصفا",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 6006816692,
+  "lat": 21.4016564,
+  "lon": 39.8728876,
+  "tags": {
+    "name": "Diyar Al-Mashaer Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6024783454,
+  "lat": 21.4183961,
+  "lon": 39.8706400,
+  "tags": {
+    "level": "1",
+    "name": "قطار المشاعر - محطة منى 3 - الجمرات",
+    "name:ar": "قطار المشاعر - محطة منى 3 - الجمرات",
+    "name:en": "Jamarat (Mina Station 3)",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6131280759,
+  "lat": 21.4096916,
+  "lon": 39.8716881,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "name": "Jamarat Second Floor - Bus Station",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "node",
+  "id": 6159278111,
+  "lat": 21.4191648,
+  "lon": 39.8260952,
+  "tags": {
+    "name": "Al Marwa Rayhaan by Rotana",
+    "phone": "+966 12 571 4444",
+    "stars": "5",
+    "tourism": "hotel",
+    "website": "https://www.rotana.com"
+  }
+},
+{
+  "type": "node",
+  "id": 6159368716,
+  "lat": 21.4193627,
+  "lon": 39.8265113,
+  "tags": {
+    "name": "دار الغفران- فندق برج الصفاء",
+    "name:ar": "دار الغفران- فندق برج الصفاء",
+    "name:en": "Dar Al Ghufran - Al Safwah Towers Hotel",
+    "phone": "+966 12 577 7773",
+    "stars": "5",
+    "tourism": "hotel",
+    "website": "https://www.daralghufran.com/makkah"
+  }
+},
+{
+  "type": "node",
+  "id": 6284805634,
+  "lat": 21.4232621,
+  "lon": 39.8268700,
+  "tags": {
+    "direction": "forward",
+    "information": "guidepost",
+    "level": "-1",
+    "name": "إلى الدور الأرضي من المسعى",
+    "name:ar": "إلى الدور الأرضي من المسعى",
+    "name:en": "To Masa'a Ground Floor",
+    "name:tk": "Mäsa-dan Yerzemin Gatyna",
+    "name:tr": "Mesa'dan Zemin Katına Gidiş",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 6285102968,
+  "lat": 21.4231546,
+  "lon": 39.8267017,
+  "tags": {
+    "direction": "backward",
+    "information": "guidepost",
+    "level": "-1",
+    "name": "إلى المسعى",
+    "name:ar": "إلى المسعى",
+    "name:en": "To Masa'a",
+    "name:tk": "Mäsa gider",
+    "name:tr": "Mesa'ya gidiş",
+    "name:ur": "مسعیٰ کرنے کی جگہ",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 6287084165,
+  "lat": 21.4210307,
+  "lon": 39.8243277,
+  "tags": {
+    "information": "guidepost",
+    "name": "إلى مكتبة المسجد الحرام",
+    "name:ar": "إلى مكتبة المسجد الحرام",
+    "name:en": "To Library al-Masjid al-Haram",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 6332006085,
+  "lat": 21.4231154,
+  "lon": 39.8653794,
+  "tags": {
+    "information": "guidepost",
+    "name": "Jamarat Second Floor",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 6587609487,
+  "lat": 21.4122076,
+  "lon": 39.8212224,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Arafat Restaurant"
+  }
+},
+{
+  "type": "node",
+  "id": 6742228598,
+  "lat": 21.4053216,
+  "lon": 39.8882850,
+  "tags": {
+    "amenity": "police",
+    "name": "South of Mina Police Station"
+  }
+},
+{
+  "type": "node",
+  "id": 6742836500,
+  "lat": 21.4197484,
+  "lon": 39.8723125,
+  "tags": {
+    "amenity": "police",
+    "name": "غرب منى",
+    "name:ar": "غرب منى"
+  }
+},
+{
+  "type": "node",
+  "id": 6743718686,
+  "lat": 21.3395909,
+  "lon": 39.9939663,
+  "tags": {
+    "addr:street": "Arafat Ring Road",
+    "name": "خيم شركة اجياد نابلس عرفات",
+    "tourism": "camp_pitch"
+  }
+},
+{
+  "type": "node",
+  "id": 6745716592,
+  "lat": 21.4201042,
+  "lon": 39.8930959,
+  "tags": {
+    "government": "office",
+    "name": "Tawafa Establishments South Eastern Asia - Headquarter Mina",
+    "office": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 6747162248,
+  "lat": 21.4103969,
+  "lon": 39.8930257,
+  "tags": {
+    "government": "office",
+    "name": "Tawafa Establishment Iran - Headquarter Mina",
+    "office": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 6747162249,
+  "lat": 21.4091681,
+  "lon": 39.8964754,
+  "tags": {
+    "government": "office",
+    "name": "Tawafa Establishment Non-Arab African Countries - Headquarter Mina",
+    "office": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 6747164981,
+  "lat": 21.4144574,
+  "lon": 39.8872725,
+  "tags": {
+    "government": "office",
+    "name": "Tawafa Establishment Arabic Countries - Headquarter Mina",
+    "office": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 6747183437,
+  "lat": 21.4173497,
+  "lon": 39.9001468,
+  "tags": {
+    "government": "office",
+    "name": "Tawafa Establishment Turkey and Muslims of Europe and America - Headquarter Mina",
+    "office": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 6770536029,
+  "lat": 21.3556766,
+  "lon": 39.9684945,
+  "tags": {
+    "amenity": "police",
+    "name": "Namira Mosque Police Station"
+  }
+},
+{
+  "type": "node",
+  "id": 6797147703,
+  "lat": 21.3477230,
+  "lon": 39.9760024,
+  "tags": {
+    "name": "كشافة عرفة",
+    "name:en": "Arafat Scout Camp",
+    "office": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 6797365521,
+  "lat": 21.3531863,
+  "lon": 39.9868657,
+  "tags": {
+    "name": "Tawafa Establishments Headquarters Arafat - Non-Arab African Countries",
+    "office": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 6797367692,
+  "lat": 21.3605923,
+  "lon": 39.9875306,
+  "tags": {
+    "name": "Tawafa Establishments Headquarters Arafat - Turkey and Muslims of Europe and America",
+    "office": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 6797387615,
+  "lat": 21.3660275,
+  "lon": 39.9856526,
+  "tags": {
+    "name": "Tawafa Establishments Headquarters Arafat - South Eastern Asia",
+    "office": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 6797390749,
+  "lat": 21.3496493,
+  "lon": 39.9754251,
+  "tags": {
+    "name": "Tawafa Establishments Headquarters Arafat - Arabic Countries",
+    "office": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 6797394558,
+  "lat": 21.3349037,
+  "lon": 39.9761801,
+  "tags": {
+    "name": "Tawafa Establishments Headquarters Arafat - Southern Asia",
+    "office": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 7078266770,
+  "lat": 21.4231986,
+  "lon": 39.8270751,
+  "tags": {
+    "direction": "backward",
+    "information": "guidepost",
+    "name": "إلى قبو المسعى",
+    "name:ar": "إلى قبو المسعى",
+    "name:en": "To Masa'a Basement",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 7758270150,
+  "lat": 21.4153556,
+  "lon": 39.8925058,
+  "tags": {
+    "name": "منى",
+    "name:ar": "منى",
+    "name:en": "Mina",
+    "name:sr": "Мина",
+    "place": "suburb",
+    "wikidata": "Q753276",
+    "wikipedia": "ar:منى"
+  }
+},
+{
+  "type": "node",
+  "id": 8715775972,
+  "lat": 21.4253089,
+  "lon": 39.8273881,
+  "tags": {
+    "entrance": "main",
+    "level": "1",
+    "name": "باب المروة - 25",
+    "name:ar": "باب المروة - 25",
+    "name:en": "Bab Al Marwah 25",
+    "name:tk": "Merwe Gapysy - 25",
+    "name:tr": "Merve Kapısı - 25",
+    "ref": "25",
+    "short_name:ar": "باب المروة",
+    "short_name:tk": "Merwe Gapysy",
+    "short_name:tr": "Merve Kapısı",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11007975028,
+  "lat": 21.3825259,
+  "lon": 39.8955563,
+  "tags": {
+    "board_type": "geography",
+    "description": "حد مزدلفة الجنوبي",
+    "information": "board",
+    "name": "حد مزدلفة",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 12397197932,
+  "lat": 21.4094516,
+  "lon": 39.8289568,
+  "tags": {
+    "name": "Rayhaan almashaer Hotel فندق ريحان المشاعر",
+    "name:ar": "فندق ريحان المشاعر",
+    "name:en": "Rayhaan almashaer Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 13136146846,
+  "lat": 21.3614710,
+  "lon": 39.9601546,
+  "tags": {
+    "alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+    "boundary": "marker",
+    "historic": "boundary_stone",
+    "information": "board",
+    "name": "حد الحرم - عرفات",
+    "name:ar": "حد الحرم - عرفات",
+    "name:en": "Al Haram boundary - Arafat",
+    "religion": "muslim",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 13158530894,
+  "lat": 21.3593254,
+  "lon": 39.9579542,
+  "tags": {
+    "alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+    "boundary": "marker",
+    "historic": "boundary_stone",
+    "information": "board",
+    "name": "حد الحرم - عرفات",
+    "name:ar": "حد الحرم - عرفات",
+    "name:en": "Al Haram boundary - Arafat",
+    "religion": "muslim",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 13158530895,
+  "lat": 21.3526547,
+  "lon": 39.9478662,
+  "tags": {
+    "name": "جبل نمرة",
+    "natural": "peak"
+  }
+},
+{
+  "type": "way",
+  "id": 30957602,
+  "bounds": {
+    "minlat": 21.3866730,
+    "minlon": 39.8831360,
+    "maxlat": 21.3868878,
+    "maxlon": 39.8838471
+  },
+  "tags": {
+    "highway": "trunk",
+    "lanes": "3",
+    "maxspeed": "100",
+    "name": "Muzdalifah Street",
+    "name:en": "Muzdalifah Street",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 60137151,
+  "bounds": {
+    "minlat": 21.3920340,
+    "minlon": 39.8790279,
+    "maxlat": 21.3932820,
+    "maxlon": 39.8814299
+  },
+  "tags": {
+    "highway": "residential",
+    "maxspeed": "20",
+    "name": "Mashail Street",
+    "name:en": "Mashail Street",
+    "oneway": "no",
+    "source": "yahoo"
+  }
+},
+{
+  "type": "way",
+  "id": 97816012,
+  "bounds": {
+    "minlat": 21.3978125,
+    "minlon": 39.8423277,
+    "maxlat": 21.4089409,
+    "maxlon": 39.8481939
+  },
+  "tags": {
+    "highway": "primary",
+    "name": "Muzdalifah Road",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 97816013,
+  "bounds": {
+    "minlat": 21.3957123,
+    "minlon": 39.8424992,
+    "maxlat": 21.4091766,
+    "maxlon": 39.8502048
+  },
+  "tags": {
+    "highway": "primary",
+    "name": "طريق مزدلفة",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 103914569,
+  "bounds": {
+    "minlat": 21.4224468,
+    "minlon": 39.8261095,
+    "maxlat": 21.4225861,
+    "maxlon": 39.8262546
+  },
+  "tags": {
+    "addr:city": "Mecca",
+    "addr:postcode": "24231",
+    "addr:street": "Al Haram",
+    "alt_name": "Kaaba;الكعبة المشرفة;بكة;البنية;بنية إبراهيم;قادس;نادر;القرية القديمة;الدُّوَّار",
+    "alt_name:ar": "القبلة",
+    "amenity": "place_of_worship",
+    "building": "religious",
+    "building:colour": "black",
+    "building:material": "limestone",
+    "height": "15",
+    "image": "https://commons.wikimedia.org/wiki/File:Kaaba_Al-Musharrafah.jpg",
+    "int_name": "Kaaba Al-Musharrafah,Al Ka bah,Kaaba,Kaba,Kabah,Kaaba,Kaaba - الكعبة,Kaabah,Kaampa,Kaba,Kaba szentely,Kabe,Ka´ba,Kába,Kába szentély,Kâbe,La Kaaba,Qabeja,kaaba,Κάαμπα,Кааба,Каба,כעבה,الكعبة المشرفة,خانہ کعبہ,کعبه,กะอ, Al Kabah",
+    "landmark": "1",
+    "name": "الكعبة",
+    "name:ar": "الكعبة",
+    "name:bs": "Kjaba",
+    "name:cy": "Caaba",
+    "name:de": "Kaaba",
+    "name:el": "Καάμπα",
+    "name:en": "Kaaba",
+    "name:es": "Kaaba",
+    "name:fa": "کعبه",
+    "name:fr": "Kaaba",
+    "name:hi": "काबा",
+    "name:hr": "Kaba",
+    "name:id": "Ka'bah",
+    "name:kn": "ಕಾಬ",
+    "name:ml": "കഅ്ബ",
+    "name:ru": "Кааба",
+    "name:th": "กะอ์บะฮ์",
+    "name:tk": "Käbe Mugazzama",
+    "name:tr": "Kabe-i Muzzama",
+    "name:uk": "Кааба",
+    "religion": "muslim",
+    "short_name:ar": "الكعبة",
+    "wikidata": "Q29466",
+    "wikipedia": "ar:الكعبة",
+    "wikipedia:en": "en:Kaaba",
+    "wikipedia:es": "es:Kaaba"
+  }
+},
+{
+  "type": "way",
+  "id": 112317307,
+  "bounds": {
+    "minlat": 21.3512010,
+    "minlon": 39.9643189,
+    "maxlat": 21.3547582,
+    "maxlon": 39.9684002
+  },
+  "tags": {
+    "alt_name": "Masjid Nimrah",
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "fixme": "name, name:en mismatch.",
+    "int_name": "Masjid Namirah",
+    "loc_name": "مَسْجِد لنَّمِرَة",
+    "name": "مسجد نمرة",
+    "name:ar": "مسجد نمرة",
+    "name:de": "Moschee Namirah",
+    "name:en": "Mosque Namirah",
+    "name:fr": "Mosquée Namirah",
+    "name:tr": "Namira Camii",
+    "nat_name": "Masjid al-Namirah",
+    "reg_name": "Masjid an-Namirah",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 131655352,
+  "bounds": {
+    "minlat": 21.3485433,
+    "minlon": 39.9811687,
+    "maxlat": 21.3516610,
+    "maxlon": 39.9854694
+  },
+  "tags": {
+    "amenity": "hospital",
+    "name": "Arafat General hospital",
+    "name:en": "Arafat General hospital",
+    "name:tr": "Arafat Devlet Hastanesi"
+  }
+},
+{
+  "type": "way",
+  "id": 132325095,
+  "bounds": {
+    "minlat": 21.3460063,
+    "minlon": 39.9846682,
+    "maxlat": 21.3462090,
+    "maxlon": 39.9848807
+  },
+  "tags": {
+    "building": "office",
+    "information": "office",
+    "name": "Arafat 4 Pilgrim Guidance Centre",
+    "tourism": "information"
+  }
+},
+{
+  "type": "way",
+  "id": 133219649,
+  "bounds": {
+    "minlat": 21.4109587,
+    "minlon": 39.8901212,
+    "maxlat": 21.4115730,
+    "maxlon": 39.8908424
+  },
+  "tags": {
+    "amenity": "hospital",
+    "building": "yes",
+    "healthcare": "hospital",
+    "name": "مستشفى منى الشارع الجديد",
+    "name:ar": "مستشفى منى الشارع الجديد",
+    "name:en": "Mina Al-Share’a Al-Jadeed Hospital"
+  }
+},
+{
+  "type": "way",
+  "id": 133432933,
+  "bounds": {
+    "minlat": 21.4164922,
+    "minlon": 39.8854511,
+    "maxlat": 21.4166632,
+    "maxlon": 39.8856705
+  },
+  "tags": {
+    "amenity": "clinic",
+    "building": "yes",
+    "emergency": "ambulance_station",
+    "name": "مركز هيئة الهلال الأحمر - منى"
+  }
+},
+{
+  "type": "way",
+  "id": 133684179,
+  "bounds": {
+    "minlat": 21.4133601,
+    "minlon": 39.8980265,
+    "maxlat": 21.4135046,
+    "maxlon": 39.8982239
+  },
+  "tags": {
+    "amenity": "police",
+    "building": "yes",
+    "name": "Mina Al-Wadi Police Station"
+  }
+},
+{
+  "type": "way",
+  "id": 134369914,
+  "bounds": {
+    "minlat": 21.4241655,
+    "minlon": 39.9004925,
+    "maxlat": 21.4243061,
+    "maxlon": 39.9007619
+  },
+  "tags": {
+    "amenity": "clinic",
+    "building": "yes",
+    "healthcare": "clinic",
+    "name": "مركز صحي منى 12",
+    "name:ar": "مركز صحي منى 12"
+  }
+},
+{
+  "type": "way",
+  "id": 135766345,
+  "bounds": {
+    "minlat": 21.4169292,
+    "minlon": 39.8864758,
+    "maxlat": 21.4171764,
+    "maxlon": 39.8867296
+  },
+  "tags": {
+    "amenity": "clinic",
+    "building": "yes",
+    "healthcare": "clinic",
+    "name": "مركز صحي منى 7",
+    "name:ar": "مركز صحي منى 7"
+  }
+},
+{
+  "type": "way",
+  "id": 135770232,
+  "bounds": {
+    "minlat": 21.4174554,
+    "minlon": 39.8860979,
+    "maxlat": 21.4176322,
+    "maxlon": 39.8862610
+  },
+  "tags": {
+    "amenity": "police",
+    "building": "yes",
+    "name": "شرطة وسط منى",
+    "name:ar": "شرطة وسط منى"
+  }
+},
+{
+  "type": "way",
+  "id": 136524020,
+  "bounds": {
+    "minlat": 21.4217045,
+    "minlon": 39.8273651,
+    "maxlat": 21.4219636,
+    "maxlon": 39.8276441
+  },
+  "tags": {
+    "building:part": "yes",
+    "height": "40",
+    "level": "3",
+    "min_height": "30",
+    "name": "جبل الصفا",
+    "name:ar": "جبل الصفا",
+    "name:en": "Al Safa Mountain",
+    "roof:colour": "#ff6414",
+    "roof:height": "5",
+    "roof:shape": "dome"
+  }
+},
+{
+  "type": "way",
+  "id": 136524024,
+  "bounds": {
+    "minlat": 21.4250813,
+    "minlon": 39.8268979,
+    "maxlat": 21.4254134,
+    "maxlon": 39.8272547
+  },
+  "tags": {
+    "building:colour": "#fafafa",
+    "building:part": "yes",
+    "height": "44",
+    "level": "3",
+    "min_height": "34",
+    "name": "المروة",
+    "name:ar": "المروة",
+    "name:en": "Marwa",
+    "roof:colour": "#ff6414",
+    "roof:height": "5",
+    "roof:shape": "pyramidal"
+  }
+},
+{
+  "type": "way",
+  "id": 136525017,
+  "bounds": {
+    "minlat": 21.4127991,
+    "minlon": 39.9011539,
+    "maxlat": 21.4135614,
+    "maxlon": 39.9021879
+  },
+  "tags": {
+    "amenity": "hospital",
+    "building": "yes",
+    "healthcare": "hospital",
+    "name": "Mina Al-Wadi Hospital",
+    "name:en": "Mina Al-Wadi Hospital",
+    "name:tr": "Mina Al Wadi Hastanesi",
+    "phone": "+966 56798 5205"
+  }
+},
+{
+  "type": "way",
+  "id": 142133166,
+  "bounds": {
+    "minlat": 21.4211553,
+    "minlon": 39.8277845,
+    "maxlat": 21.4236723,
+    "maxlon": 39.8295504
+  },
+  "tags": {
+    "addr:city": "مكة",
+    "building": "yes",
+    "building:levels": "13",
+    "height": "50",
+    "long_name": "قصر الصفا بمكة المكرمة",
+    "long_name:ar": "قصر الصفا بمكة المكرمة",
+    "name": "قصر الصفا",
+    "name:ar": "قصر الصفا",
+    "name:en": "Al Safa Royal Palace",
+    "name:es": "Palacio Real de Asafa",
+    "name:fr": "Palais royal d'Al Safa",
+    "name:ml": "അൽ സഫ രാജകൊട്ടാരം",
+    "name:tk": "Sapa Köşgi",
+    "name:tr": "Sefa Sarayı",
+    "name:ur": "الصفا شاہی محل",
+    "wikidata": "Q31076335",
+    "wikipedia": "ar:قصر الصفا بمكة المكرمة"
+  }
+},
+{
+  "type": "way",
+  "id": 157022229,
+  "bounds": {
+    "minlat": 21.4224377,
+    "minlon": 39.8211614,
+    "maxlat": 21.4234031,
+    "maxlon": 39.8217112
+  },
+  "tags": {
+    "cutting": "yes",
+    "highway": "trunk",
+    "name": "شارع جبل الكعبة",
+    "name:ar": "شارع جبل الكعبة",
+    "name:en": "Jabal Al Kaabah Street",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 157109617,
+  "bounds": {
+    "minlat": 21.3339087,
+    "minlon": 39.9589235,
+    "maxlat": 21.3813119,
+    "maxlon": 39.9972711
+  },
+  "tags": {
+    "highway": "primary",
+    "lanes": "4",
+    "name": "طريق 91 - طريق عرفات الدائري",
+    "name:ar": "طريق 91 - طريق عرفات الدائري",
+    "name:en": "Arafat Ring Road 91",
+    "oneway": "yes",
+    "ref": "91"
+  }
+},
+{
+  "type": "way",
+  "id": 157109632,
+  "bounds": {
+    "minlat": 21.3811893,
+    "minlon": 39.9797047,
+    "maxlat": 21.3814364,
+    "maxlon": 39.9819716
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "طريق 91 - طريق عرفات الدائري",
+    "name:ar": "طريق 91 - طريق عرفات الدائري",
+    "name:en": "Arafat Ring Road 91",
+    "oneway": "yes",
+    "ref": "91"
+  }
+},
+{
+  "type": "way",
+  "id": 157119853,
+  "bounds": {
+    "minlat": 21.3810524,
+    "minlon": 39.9796660,
+    "maxlat": 21.3813119,
+    "maxlon": 39.9819728
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "طريق 91 - طريق عرفات الدائري",
+    "name:ar": "طريق 91 - طريق عرفات الدائري",
+    "name:en": "Arafat Ring Road 91",
+    "oneway": "yes",
+    "ref": "91"
+  }
+},
+{
+  "type": "way",
+  "id": 157119854,
+  "bounds": {
+    "minlat": 21.3724184,
+    "minlon": 39.9719148,
+    "maxlat": 21.3811893,
+    "maxlon": 39.9797047
+  },
+  "tags": {
+    "highway": "primary",
+    "name": "طريق 91 - طريق عرفات الدائري",
+    "name:ar": "طريق 91 - طريق عرفات الدائري",
+    "name:en": "Arafat Ring Road 91",
+    "oneway": "yes",
+    "ref": "91"
+  }
+},
+{
+  "type": "way",
+  "id": 157119855,
+  "bounds": {
+    "minlat": 21.3719003,
+    "minlon": 39.9716330,
+    "maxlat": 21.3723526,
+    "maxlon": 39.9720100
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "طريق 91 - طريق عرفات الدائري",
+    "name:ar": "طريق 91 - طريق عرفات الدائري",
+    "name:en": "Arafat Ring Road 91",
+    "oneway": "yes",
+    "ref": "91"
+  }
+},
+{
+  "type": "way",
+  "id": 157119858,
+  "bounds": {
+    "minlat": 21.3678953,
+    "minlon": 39.9681046,
+    "maxlat": 21.3719834,
+    "maxlon": 39.9715484
+  },
+  "tags": {
+    "highway": "primary",
+    "name": "طريق 91 - طريق عرفات الدائري",
+    "name:ar": "طريق 91 - طريق عرفات الدائري",
+    "name:en": "Arafat Ring Road 91",
+    "oneway": "yes",
+    "ref": "91"
+  }
+},
+{
+  "type": "way",
+  "id": 157119860,
+  "bounds": {
+    "minlat": 21.3723526,
+    "minlon": 39.9720100,
+    "maxlat": 21.3810524,
+    "maxlon": 39.9796660
+  },
+  "tags": {
+    "highway": "primary",
+    "name": "طريق 91 - طريق عرفات الدائري",
+    "name:ar": "طريق 91 - طريق عرفات الدائري",
+    "name:en": "Arafat Ring Road 91",
+    "oneway": "yes",
+    "ref": "91"
+  }
+},
+{
+  "type": "way",
+  "id": 157119861,
+  "bounds": {
+    "minlat": 21.3719834,
+    "minlon": 39.9715484,
+    "maxlat": 21.3724184,
+    "maxlon": 39.9719148
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "طريق 91 - طريق عرفات الدائري",
+    "name:ar": "طريق 91 - طريق عرفات الدائري",
+    "name:en": "Arafat Ring Road 91",
+    "oneway": "yes",
+    "ref": "91"
+  }
+},
+{
+  "type": "way",
+  "id": 157119862,
+  "bounds": {
+    "minlat": 21.3670373,
+    "minlon": 39.9675515,
+    "maxlat": 21.3678677,
+    "maxlon": 39.9682605
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "طريق 91 - طريق عرفات الدائري",
+    "name:ar": "طريق 91 - طريق عرفات الدائري",
+    "name:en": "Arafat Ring Road 91",
+    "oneway": "yes",
+    "ref": "91"
+  }
+},
+{
+  "type": "way",
+  "id": 157119863,
+  "bounds": {
+    "minlat": 21.3666720,
+    "minlon": 39.9670546,
+    "maxlat": 21.3670825,
+    "maxlon": 39.9674070
+  },
+  "tags": {
+    "highway": "primary",
+    "name": "طريق 91 - طريق عرفات الدائري",
+    "name:ar": "طريق 91 - طريق عرفات الدائري",
+    "name:en": "Arafat Ring Road 91",
+    "oneway": "yes",
+    "ref": "91"
+  }
+},
+{
+  "type": "way",
+  "id": 157119864,
+  "bounds": {
+    "minlat": 21.3670825,
+    "minlon": 39.9674070,
+    "maxlat": 21.3678953,
+    "maxlon": 39.9681046
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "طريق 91 - طريق عرفات الدائري",
+    "name:ar": "طريق 91 - طريق عرفات الدائري",
+    "name:en": "Arafat Ring Road 91",
+    "oneway": "yes",
+    "ref": "91"
+  }
+},
+{
+  "type": "way",
+  "id": 157119865,
+  "bounds": {
+    "minlat": 21.3678677,
+    "minlon": 39.9682605,
+    "maxlat": 21.3719003,
+    "maxlon": 39.9716330
+  },
+  "tags": {
+    "highway": "primary",
+    "name": "طريق 91 - طريق عرفات الدائري",
+    "name:ar": "طريق 91 - طريق عرفات الدائري",
+    "name:en": "Arafat Ring Road 91",
+    "oneway": "yes",
+    "ref": "91"
+  }
+},
+{
+  "type": "way",
+  "id": 157119866,
+  "bounds": {
+    "minlat": 21.3647689,
+    "minlon": 39.9653520,
+    "maxlat": 21.3658934,
+    "maxlon": 39.9663863
+  },
+  "tags": {
+    "highway": "primary",
+    "name": "طريق 91 - طريق عرفات الدائري",
+    "name:ar": "طريق 91 - طريق عرفات الدائري",
+    "name:en": "Arafat Ring Road 91",
+    "oneway": "yes",
+    "ref": "91"
+  }
+},
+{
+  "type": "way",
+  "id": 157119867,
+  "bounds": {
+    "minlat": 21.3658337,
+    "minlon": 39.9665240,
+    "maxlat": 21.3665941,
+    "maxlon": 39.9671731
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "طريق 91 - طريق عرفات الدائري",
+    "name:ar": "طريق 91 - طريق عرفات الدائري",
+    "name:en": "Arafat Ring Road 91",
+    "oneway": "yes",
+    "ref": "91"
+  }
+},
+{
+  "type": "way",
+  "id": 157119868,
+  "bounds": {
+    "minlat": 21.3665941,
+    "minlon": 39.9671731,
+    "maxlat": 21.3670373,
+    "maxlon": 39.9675515
+  },
+  "tags": {
+    "highway": "primary",
+    "name": "طريق 91 - طريق عرفات الدائري",
+    "name:ar": "طريق 91 - طريق عرفات الدائري",
+    "name:en": "Arafat Ring Road 91",
+    "oneway": "yes",
+    "ref": "91"
+  }
+},
+{
+  "type": "way",
+  "id": 157119869,
+  "bounds": {
+    "minlat": 21.3658934,
+    "minlon": 39.9663863,
+    "maxlat": 21.3666720,
+    "maxlon": 39.9670546
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "طريق 91 - طريق عرفات الدائري",
+    "name:ar": "طريق 91 - طريق عرفات الدائري",
+    "name:en": "Arafat Ring Road 91",
+    "oneway": "yes",
+    "ref": "91"
+  }
+},
+{
+  "type": "way",
+  "id": 157119870,
+  "bounds": {
+    "minlat": 21.3640218,
+    "minlon": 39.9648464,
+    "maxlat": 21.3646916,
+    "maxlon": 39.9654802
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "طريق 91 - طريق عرفات الدائري",
+    "name:ar": "طريق 91 - طريق عرفات الدائري",
+    "name:en": "Arafat Ring Road 91",
+    "oneway": "yes",
+    "ref": "91"
+  }
+},
+{
+  "type": "way",
+  "id": 157119872,
+  "bounds": {
+    "minlat": 21.3590592,
+    "minlon": 39.9600553,
+    "maxlat": 21.3641031,
+    "maxlon": 39.9647396
+  },
+  "tags": {
+    "highway": "primary",
+    "name": "طريق 91 - طريق عرفات الدائري",
+    "name:ar": "طريق 91 - طريق عرفات الدائري",
+    "name:en": "Arafat Ring Road 91",
+    "oneway": "yes",
+    "ref": "91"
+  }
+},
+{
+  "type": "way",
+  "id": 157119873,
+  "bounds": {
+    "minlat": 21.3641031,
+    "minlon": 39.9647396,
+    "maxlat": 21.3647689,
+    "maxlon": 39.9653520
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "طريق 91 - طريق عرفات الدائري",
+    "name:ar": "طريق 91 - طريق عرفات الدائري",
+    "name:en": "Arafat Ring Road 91",
+    "oneway": "yes",
+    "ref": "91"
+  }
+},
+{
+  "type": "way",
+  "id": 157119875,
+  "bounds": {
+    "minlat": 21.3646916,
+    "minlon": 39.9654802,
+    "maxlat": 21.3658337,
+    "maxlon": 39.9665240
+  },
+  "tags": {
+    "highway": "primary",
+    "name": "طريق 91 - طريق عرفات الدائري",
+    "name:ar": "طريق 91 - طريق عرفات الدائري",
+    "name:en": "Arafat Ring Road 91",
+    "oneway": "yes",
+    "ref": "91"
+  }
+},
+{
+  "type": "way",
+  "id": 157119877,
+  "bounds": {
+    "minlat": 21.3583463,
+    "minlon": 39.9595849,
+    "maxlat": 21.3589937,
+    "maxlon": 39.9601734
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "طريق 91 - طريق عرفات الدائري",
+    "name:ar": "طريق 91 - طريق عرفات الدائري",
+    "name:en": "Arafat Ring Road 91",
+    "oneway": "yes",
+    "ref": "91"
+  }
+},
+{
+  "type": "way",
+  "id": 157119882,
+  "bounds": {
+    "minlat": 21.3580205,
+    "minlon": 39.9590694,
+    "maxlat": 21.3584419,
+    "maxlon": 39.9594694
+  },
+  "tags": {
+    "highway": "primary",
+    "name": "طريق 91 - طريق عرفات الدائري",
+    "name:ar": "طريق 91 - طريق عرفات الدائري",
+    "name:en": "Arafat Ring Road 91",
+    "oneway": "yes",
+    "ref": "91"
+  }
+},
+{
+  "type": "way",
+  "id": 157119884,
+  "bounds": {
+    "minlat": 21.3584419,
+    "minlon": 39.9594694,
+    "maxlat": 21.3590592,
+    "maxlon": 39.9600553
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "طريق 91 - طريق عرفات الدائري",
+    "name:ar": "طريق 91 - طريق عرفات الدائري",
+    "name:en": "Arafat Ring Road 91",
+    "oneway": "yes",
+    "ref": "91"
+  }
+},
+{
+  "type": "way",
+  "id": 157119885,
+  "bounds": {
+    "minlat": 21.3589937,
+    "minlon": 39.9601734,
+    "maxlat": 21.3640218,
+    "maxlon": 39.9648464
+  },
+  "tags": {
+    "highway": "primary",
+    "name": "طريق 91 - طريق عرفات الدائري",
+    "name:ar": "طريق 91 - طريق عرفات الدائري",
+    "name:en": "Arafat Ring Road 91",
+    "oneway": "yes",
+    "ref": "91"
+  }
+},
+{
+  "type": "way",
+  "id": 157119886,
+  "bounds": {
+    "minlat": 21.3579149,
+    "minlon": 39.9591928,
+    "maxlat": 21.3583463,
+    "maxlon": 39.9595849
+  },
+  "tags": {
+    "highway": "primary",
+    "name": "طريق 91 - طريق عرفات الدائري",
+    "name:ar": "طريق 91 - طريق عرفات الدائري",
+    "name:en": "Arafat Ring Road 91",
+    "oneway": "yes",
+    "ref": "91"
+  }
+},
+{
+  "type": "way",
+  "id": 157119887,
+  "bounds": {
+    "minlat": 21.3576052,
+    "minlon": 39.9586752,
+    "maxlat": 21.3580205,
+    "maxlon": 39.9590694
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "طريق 91 - طريق عرفات الدائري",
+    "name:ar": "طريق 91 - طريق عرفات الدائري",
+    "name:en": "Arafat Ring Road 91",
+    "oneway": "yes",
+    "ref": "91"
+  }
+},
+{
+  "type": "way",
+  "id": 157119888,
+  "bounds": {
+    "minlat": 21.3337588,
+    "minlon": 39.9515248,
+    "maxlat": 21.3814364,
+    "maxlon": 39.9974087
+  },
+  "tags": {
+    "highway": "primary",
+    "lanes": "4",
+    "name": "طريق 91 - طريق عرفات الدائري",
+    "name:ar": "طريق 91 - طريق عرفات الدائري",
+    "name:en": "Arafat Ring Road 91",
+    "oneway": "yes",
+    "ref": "91"
+  }
+},
+{
+  "type": "way",
+  "id": 157119889,
+  "bounds": {
+    "minlat": 21.3574907,
+    "minlon": 39.9588056,
+    "maxlat": 21.3579149,
+    "maxlon": 39.9591928
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "طريق 91 - طريق عرفات الدائري",
+    "name:ar": "طريق 91 - طريق عرفات الدائري",
+    "name:en": "Arafat Ring Road 91",
+    "oneway": "yes",
+    "ref": "91"
+  }
+},
+{
+  "type": "way",
+  "id": 177395077,
+  "bounds": {
+    "minlat": 21.4241573,
+    "minlon": 39.8199151,
+    "maxlat": 21.4244276,
+    "maxlon": 39.8200577
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "name": "شارع جبل الكعبة",
+    "name:ar": "شارع جبل الكعبة",
+    "name:en": "Jabal Al Kaabah Street",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 187609551,
+  "bounds": {
+    "minlat": 21.4209548,
+    "minlon": 39.8337306,
+    "maxlat": 21.4214254,
+    "maxlon": 39.8343178
+  },
+  "tags": {
+    "building": "yes",
+    "name": "فندق ازهار الصفا",
+    "name:en": "Azhar Al Safa Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 187620563,
+  "bounds": {
+    "minlat": 21.4196588,
+    "minlon": 39.8283430,
+    "maxlat": 21.4203504,
+    "maxlon": 39.8288831
+  },
+  "tags": {
+    "building": "yes",
+    "building:levels": "8",
+    "height": "30",
+    "name": "الرئاسة العامة لشؤون المسجد الحرام والمسجد النبوي",
+    "name:ar": "الرئاسة العامة لشؤون المسجد الحرام والمسجد النبوي",
+    "name:en": "General Presidency of the Affairs of the two Holy Mosques",
+    "office": "government",
+    "website": "https://www.gph.gov.sa"
+  }
+},
+{
+  "type": "way",
+  "id": 187627306,
+  "bounds": {
+    "minlat": 21.4163913,
+    "minlon": 39.8280323,
+    "maxlat": 21.4166707,
+    "maxlon": 39.8284692
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Elaf Al Mashaer Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 188098962,
+  "bounds": {
+    "minlat": 21.4231811,
+    "minlon": 39.8199062,
+    "maxlat": 21.4246758,
+    "maxlon": 39.8201426
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk_link",
+    "layer": "1",
+    "name": "شارع جبل الكعبة",
+    "name:ar": "شارع جبل الكعبة",
+    "name:en": "Jabal Al Kaabah Street",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 256400414,
+  "bounds": {
+    "minlat": 21.4219929,
+    "minlon": 39.8205900,
+    "maxlat": 21.4242950,
+    "maxlon": 39.8219366
+  },
+  "tags": {
+    "highway": "trunk",
+    "name": "شارع جبل الكعبة",
+    "name:ar": "شارع جبل الكعبة",
+    "name:en": "Jabal Al Kaabah Street",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 256400812,
+  "bounds": {
+    "minlat": 21.3872703,
+    "minlon": 39.8855845,
+    "maxlat": 21.3912274,
+    "maxlon": 39.8966360
+  },
+  "tags": {
+    "highway": "primary",
+    "name": "Muzdalifah Street",
+    "name:en": "Muzdalifah Street",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 256400814,
+  "bounds": {
+    "minlat": 21.3867451,
+    "minlon": 39.8839441,
+    "maxlat": 21.3872703,
+    "maxlon": 39.8855845
+  },
+  "tags": {
+    "highway": "primary",
+    "layer": "-1",
+    "name": "Muzdalifah Street",
+    "name:en": "Muzdalifah Street",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 256400819,
+  "bounds": {
+    "minlat": 21.3868878,
+    "minlon": 39.8838471,
+    "maxlat": 21.3873967,
+    "maxlon": 39.8854918
+  },
+  "tags": {
+    "highway": "primary",
+    "layer": "-1",
+    "name": "Muzdalifah Road",
+    "name:en": "Muzdalifah Road",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 256476575,
+  "bounds": {
+    "minlat": 21.3937496,
+    "minlon": 39.8528664,
+    "maxlat": 21.3942795,
+    "maxlon": 39.8538548
+  },
+  "tags": {
+    "highway": "motorway",
+    "name": "Muzdalifah Road",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 256476576,
+  "bounds": {
+    "minlat": 21.3942795,
+    "minlon": 39.8511027,
+    "maxlat": 21.3951213,
+    "maxlon": 39.8528664
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "layer": "1",
+    "name": "Muzdalifah Road",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 256493052,
+  "bounds": {
+    "minlat": 21.3957050,
+    "minlon": 39.8485264,
+    "maxlat": 21.3971844,
+    "maxlon": 39.8499871
+  },
+  "tags": {
+    "highway": "primary_link",
+    "name": "Muzdalifah Road",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 256494376,
+  "bounds": {
+    "minlat": 21.3826978,
+    "minlon": 39.8591201,
+    "maxlat": 21.3885675,
+    "maxlon": 39.8679919
+  },
+  "tags": {
+    "highway": "motorway",
+    "lanes": "3",
+    "maxspeed": "100",
+    "name": "Muzdalifah Road",
+    "name:en": "Muzdalifah Road",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 256494383,
+  "bounds": {
+    "minlat": 21.3867822,
+    "minlon": 39.8568063,
+    "maxlat": 21.3912689,
+    "maxlon": 39.8610438
+  },
+  "tags": {
+    "highway": "motorway",
+    "lanes": "3",
+    "maxspeed": "100",
+    "name": "Muzdalifah Street",
+    "name:en": "Muzdalifah Street",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 256495367,
+  "bounds": {
+    "minlat": 21.3873967,
+    "minlon": 39.8854918,
+    "maxlat": 21.3878326,
+    "maxlon": 39.8869044
+  },
+  "tags": {
+    "highway": "primary",
+    "name": "Muzdalifah Street",
+    "name:en": "Muzdalifah Street",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 374648837,
+  "bounds": {
+    "minlat": 21.4140621,
+    "minlon": 39.8227378,
+    "maxlat": 21.4142168,
+    "maxlon": 39.8229134
+  },
+  "tags": {
+    "alt_name": "Tharwat Al Monsia Hotel",
+    "building": "yes",
+    "name": "Tharawat El Mashaer Hotel Makkah",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 432077560,
+  "bounds": {
+    "minlat": 21.4281270,
+    "minlon": 39.8554987,
+    "maxlat": 21.4287031,
+    "maxlon": 39.8561229
+  },
+  "tags": {
+    "building": "yes",
+    "height": "60",
+    "name": "Al-Zaer Mashaer Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 440922995,
+  "bounds": {
+    "minlat": 21.4193382,
+    "minlon": 39.8703679,
+    "maxlat": 21.4222236,
+    "maxlon": 39.8749920
+  },
+  "tags": {
+    "building": "yes",
+    "height": "20",
+    "historic": "yes",
+    "image": "File:The_sprawling_Jamarat_bridge_-_Flickr_-_Al_Jazeera_English.jpg",
+    "layer": "1",
+    "man_made": "bridge",
+    "name": "جسر الجمرات",
+    "name:ar": "جسر الجمرات",
+    "name:en": "Jamaraat Bridge",
+    "name:tr": "Cemerat Köprüsü",
+    "wikidata": "Q1261987",
+    "wikipedia": "en:Jamaraat Bridge"
+  }
+},
+{
+  "type": "way",
+  "id": 457318293,
+  "bounds": {
+    "minlat": 21.3857964,
+    "minlon": 39.9119619,
+    "maxlat": 21.3866247,
+    "maxlon": 39.9130105
+  },
+  "tags": {
+    "alt_name": "Al Mashair Al Haram; Masy'ar al-Haram",
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "int_name": "Masjid Al-Mash'ar al-Haram",
+    "name": "مسجد المشعر الحرام",
+    "name:ar": "مسجد المشعر الحرام",
+    "name:en": "Al-Mash'ar al-Haram Mosque",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 457321838,
+  "bounds": {
+    "minlat": 21.3338995,
+    "minlon": 39.9862676,
+    "maxlat": 21.3355063,
+    "maxlon": 39.9885758
+  },
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Eastern Arafat Hospital",
+    "name:en": "Eastern Arafat Hospital",
+    "name:tr": "Doğu Arafat Hastanesi"
+  }
+},
+{
+  "type": "way",
+  "id": 457323810,
+  "bounds": {
+    "minlat": 21.3728927,
+    "minlon": 39.9861267,
+    "maxlat": 21.3732290,
+    "maxlon": 39.9864370
+  },
+  "tags": {
+    "amenity": "clinic",
+    "building": "hospital",
+    "healthcare": "clinic",
+    "name": "Arafat's health center 45",
+    "name:en": "Clinic 45 - Health Care Center",
+    "panoramax": "074284d1-cdbb-4de2-b56f-5ada52b91fa3"
+  }
+},
+{
+  "type": "way",
+  "id": 457669754,
+  "bounds": {
+    "minlat": 21.4189628,
+    "minlon": 39.8246576,
+    "maxlat": 21.4197540,
+    "maxlon": 39.8251323
+  },
+  "tags": {
+    "building:colour": "#aca392",
+    "building:levels": "46",
+    "building:material": "glass",
+    "building:part": "hotel",
+    "height": "232",
+    "min_height": "80",
+    "name": "أبراج البيت - برج الصفا",
+    "name:ar": "أبراج البيت - برج الصفا",
+    "name:en": "Abraj Al Bait Safa Tower",
+    "roof:colour": "#f9fbfa",
+    "roof:shape": "flat"
+  }
+},
+{
+  "type": "way",
+  "id": 457669755,
+  "bounds": {
+    "minlat": 21.4188703,
+    "minlon": 39.8258095,
+    "maxlat": 21.4197214,
+    "maxlon": 39.8263237
+  },
+  "tags": {
+    "building:colour": "#aca392",
+    "building:levels": "46",
+    "building:material": "glass",
+    "building:part": "hotel",
+    "height": "232",
+    "min_height": "80",
+    "name": "أبراج البيت - برج المروة",
+    "name:ar": "أبراج البيت - برج المروة",
+    "name:en": "Abraj Al Bait Marwah Tower",
+    "roof:colour": "#f9fbfa",
+    "roof:shape": "flat"
+  }
+},
+{
+  "type": "way",
+  "id": 457979550,
+  "bounds": {
+    "minlat": 21.4262733,
+    "minlon": 39.8290963,
+    "maxlat": 21.4283461,
+    "maxlon": 39.8297874
+  },
+  "tags": {
+    "alt_name": "طريق غزة",
+    "alt_name:en": "Gaza Road",
+    "highway": "pedestrian",
+    "name": "طريق المسجد الحرام",
+    "name:ar": "طريق المسجد الحرام",
+    "name:en": "Al Masjed Al Haram Road"
+  }
+},
+{
+  "type": "way",
+  "id": 457979551,
+  "bounds": {
+    "minlat": 21.4255603,
+    "minlon": 39.8293883,
+    "maxlat": 21.4262733,
+    "maxlon": 39.8296658
+  },
+  "tags": {
+    "alt_name": "طريق غزة",
+    "alt_name:en": "Gaza Road",
+    "highway": "unclassified",
+    "name": "طريق المسجد الحرام",
+    "name:ar": "طريق المسجد الحرام",
+    "name:en": "Al Masjed Al Haram Road"
+  }
+},
+{
+  "type": "way",
+  "id": 457979552,
+  "bounds": {
+    "minlat": 21.4243177,
+    "minlon": 39.8296658,
+    "maxlat": 21.4255603,
+    "maxlon": 39.8309857
+  },
+  "tags": {
+    "alt_name": "طريق غزة",
+    "alt_name:en": "Gaza Road",
+    "alt_name:tk": "Gaza ýoly",
+    "alt_name:tr": "Gazze Yolu",
+    "highway": "unclassified",
+    "name": "طريق المسجد الحرام",
+    "name:ar": "طريق المسجد الحرام",
+    "name:en": "Al Masjed Al Haram Road",
+    "name:tk": "Mesjid-i Haram ýoly",
+    "name:tr": "Mescid-i Haram Yolu",
+    "oneway": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 458289750,
+  "bounds": {
+    "minlat": 21.3859065,
+    "minlon": 39.8811875,
+    "maxlat": 21.3867451,
+    "maxlon": 39.8839441
+  },
+  "tags": {
+    "highway": "trunk",
+    "lanes": "3",
+    "maxspeed": "100",
+    "name": "Muzdalifah Road",
+    "name:en": "Muzdalifah Road",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 458289808,
+  "bounds": {
+    "minlat": 21.3827578,
+    "minlon": 39.8610438,
+    "maxlat": 21.3867822,
+    "maxlon": 39.8732995
+  },
+  "tags": {
+    "highway": "motorway",
+    "lanes": "3",
+    "maxspeed": "100",
+    "name": "Muzdalifah Street",
+    "name:en": "Muzdalifah Street",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 503318522,
+  "bounds": {
+    "minlat": 21.3632964,
+    "minlon": 39.9826664,
+    "maxlat": 21.3636054,
+    "maxlon": 39.9829545
+  },
+  "tags": {
+    "amenity": "clinic",
+    "building": "yes",
+    "name": "Arafah Health Center 28"
+  }
+},
+{
+  "type": "way",
+  "id": 511051323,
+  "bounds": {
+    "minlat": 21.4140123,
+    "minlon": 39.8209569,
+    "maxlat": 21.4143349,
+    "maxlon": 39.8213977
+  },
+  "tags": {
+    "addr:city": "Makkah",
+    "addr:housenumber": "3783",
+    "addr:street": "شَارِع إبراهيم الخليل",
+    "brand": "romance hotels",
+    "building": "yes",
+    "email": "info@al-mashaer.com",
+    "internet_access": "yes",
+    "internet_access:fee": "customers",
+    "name": "arafat aldhahbiya hotel",
+    "name:ar": "فندق عرفات الذهبية",
+    "name:en": "arafat aldhahbiya hotel",
+    "phone": "+966502520020",
+    "tourism": "hotel",
+    "website": "https://al-mashaer.com"
+  }
+},
+{
+  "type": "way",
+  "id": 520141095,
+  "bounds": {
+    "minlat": 21.4131804,
+    "minlon": 39.8796928,
+    "maxlat": 21.4141165,
+    "maxlon": 39.8805264
+  },
+  "tags": {
+    "amenity": "hospital",
+    "building": "yes",
+    "healthcare": "hospital",
+    "name": "مستشفى الطوارئ بمنى",
+    "name:ar": "مستشفى الطوارئ بمنى",
+    "name:en": "Mina Emergency Hospital"
+  }
+},
+{
+  "type": "way",
+  "id": 527617083,
+  "bounds": {
+    "minlat": 21.4254051,
+    "minlon": 39.8574403,
+    "maxlat": 21.4277012,
+    "maxlon": 39.8623302
+  },
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "name": "موقف الجمرات",
+    "name:ar": "موقف الجمرات",
+    "name:en": "Al Jamarat Parking",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "way",
+  "id": 533331768,
+  "bounds": {
+    "minlat": 21.3452868,
+    "minlon": 39.9512058,
+    "maxlat": 21.3469841,
+    "maxlon": 39.9516149
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "4",
+    "layer": "1",
+    "name": "طريق 91 - طريق عرفات الدائري",
+    "name:ar": "طريق 91 - طريق عرفات الدائري",
+    "name:en": "Arafat Ring Road 91",
+    "oneway": "yes",
+    "ref": "91"
+  }
+},
+{
+  "type": "way",
+  "id": 533331769,
+  "bounds": {
+    "minlat": 21.3451167,
+    "minlon": 39.9510439,
+    "maxlat": 21.3468393,
+    "maxlon": 39.9515248
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "4",
+    "layer": "1",
+    "name": "طريق 91 - طريق عرفات الدائري",
+    "name:ar": "طريق 91 - طريق عرفات الدائري",
+    "name:en": "Arafat Ring Road 91",
+    "oneway": "yes",
+    "ref": "91"
+  }
+},
+{
+  "type": "way",
+  "id": 533331770,
+  "bounds": {
+    "minlat": 21.3469841,
+    "minlon": 39.9511815,
+    "maxlat": 21.3574907,
+    "maxlon": 39.9588056
+  },
+  "tags": {
+    "highway": "primary",
+    "lanes": "4",
+    "name": "طريق 91 - طريق عرفات الدائري",
+    "name:ar": "طريق 91 - طريق عرفات الدائري",
+    "name:en": "Arafat Ring Road 91",
+    "oneway": "yes",
+    "ref": "91"
+  }
+},
+{
+  "type": "way",
+  "id": 533331771,
+  "bounds": {
+    "minlat": 21.3468393,
+    "minlon": 39.9510366,
+    "maxlat": 21.3576052,
+    "maxlon": 39.9586752
+  },
+  "tags": {
+    "highway": "primary",
+    "lanes": "4",
+    "name": "طريق 91 - طريق عرفات الدائري",
+    "name:ar": "طريق 91 - طريق عرفات الدائري",
+    "name:en": "Arafat Ring Road 91",
+    "oneway": "yes",
+    "ref": "91"
+  }
+},
+{
+  "type": "way",
+  "id": 575372355,
+  "bounds": {
+    "minlat": 21.4239865,
+    "minlon": 39.8611648,
+    "maxlat": 21.4245675,
+    "maxlon": 39.8625572
+  },
+  "tags": {
+    "amenity": "parking",
+    "name": "Jamarat Parking"
+  }
+},
+{
+  "type": "way",
+  "id": 584203412,
+  "bounds": {
+    "minlat": 21.4217456,
+    "minlon": 39.8270082,
+    "maxlat": 21.4252985,
+    "maxlon": 39.8275824
+  },
+  "tags": {
+    "highway": "footway",
+    "indoor": "yes",
+    "name": "المسعى بين الصفا والمروة",
+    "name:ar": "المسعى بين الصفا والمروة",
+    "name:en": "Sa'i / Al Masa'a Safa - Marwa",
+    "name:ml": "സായ് സഫ - മർവ / അൽ മസാഅ",
+    "name:tk": "Sapa Merwe Arasy Sagý",
+    "name:tr": "Safa Merve Arası Sa'y",
+    "oneway": "yes",
+    "wikidata": "Q900671"
+  }
+},
+{
+  "type": "way",
+  "id": 620076280,
+  "bounds": {
+    "minlat": 21.4209765,
+    "minlon": 39.8264334,
+    "maxlat": 21.4238809,
+    "maxlon": 39.8290853
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "pedestrian",
+    "layer": "1",
+    "name": "جسر الصفا",
+    "name:ar": "جسر الصفا",
+    "name:en": "Safa Bridge",
+    "name:ml": "സഫ പാലം",
+    "name:tk": "Sapa Köprisi",
+    "name:tr": "Sefa Köprüsü",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 640493458,
+  "bounds": {
+    "minlat": 21.4199076,
+    "minlon": 39.8296590,
+    "maxlat": 21.4203285,
+    "maxlon": 39.8299311
+  },
+  "tags": {
+    "building": "yes",
+    "name": "فندق أزكى الصفا",
+    "name:ar": "فندق أزكى الصفا",
+    "name:en": "Azka Al Safa Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 640934176,
+  "bounds": {
+    "minlat": 21.4206953,
+    "minlon": 39.8325532,
+    "maxlat": 21.4208594,
+    "maxlon": 39.8327961
+  },
+  "tags": {
+    "building": "yes",
+    "name": "فندق منازل الصفا اجیاد",
+    "name:ar": "فندق منازل الصفا اجیاد",
+    "name:en": "Manazil Al Safa Ajyad Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 643162653,
+  "bounds": {
+    "minlat": 21.4202890,
+    "minlon": 39.8332944,
+    "maxlat": 21.4206043,
+    "maxlon": 39.8337577
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Azhar Al Safa Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 654191800,
+  "bounds": {
+    "minlat": 21.4187530,
+    "minlon": 39.8603961,
+    "maxlat": 21.4195259,
+    "maxlon": 39.8612415
+  },
+  "tags": {
+    "building": "yes",
+    "name": "فندق مكارم منى",
+    "name:ar": "فندق مكارم منى",
+    "name:en": "Makarim Mina Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 654197628,
+  "bounds": {
+    "minlat": 21.4160527,
+    "minlon": 39.8649141,
+    "maxlat": 21.4165428,
+    "maxlon": 39.8652643
+  },
+  "tags": {
+    "building": "yes",
+    "name": "فندق ساري منى",
+    "name:ar": "فندق ساري منى",
+    "name:en": "Sari Mina Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 654200890,
+  "bounds": {
+    "minlat": 21.4148654,
+    "minlon": 39.8626023,
+    "maxlat": 21.4156011,
+    "maxlon": 39.8635040
+  },
+  "tags": {
+    "building": "yes",
+    "name": "منى كونكورد",
+    "name:ar": "منى كونكورد",
+    "name:en": "Mina Concorde Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 654813058,
+  "bounds": {
+    "minlat": 21.4054283,
+    "minlon": 39.8732945,
+    "maxlat": 21.4056957,
+    "maxlon": 39.8736011
+  },
+  "tags": {
+    "building": "yes",
+    "name": "فندق ثروات منى",
+    "name:ar": "فندق ثروات منى",
+    "name:en": "Tharawat Mina Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 657696378,
+  "bounds": {
+    "minlat": 21.4203721,
+    "minlon": 39.8298854,
+    "maxlat": 21.4204426,
+    "maxlon": 39.8299691
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Dar Abdullah Al Mashat",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 674749228,
+  "bounds": {
+    "minlat": 21.4310035,
+    "minlon": 39.8626982,
+    "maxlat": 21.4313422,
+    "maxlon": 39.8630223
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Rehhal Mina Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 674751885,
+  "bounds": {
+    "minlat": 21.4310102,
+    "minlon": 39.8605438,
+    "maxlat": 21.4313305,
+    "maxlon": 39.8608037
+  },
+  "tags": {
+    "building": "yes",
+    "name": "فندق روابى منى",
+    "name:ar": "فندق روابى منى",
+    "name:en": "Rawabi Mina Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 674752670,
+  "bounds": {
+    "minlat": 21.4307312,
+    "minlon": 39.8606814,
+    "maxlat": 21.4310458,
+    "maxlon": 39.8609368
+  },
+  "tags": {
+    "building": "yes",
+    "name": "فندق منار المنى",
+    "name:ar": "فندق منار المنى",
+    "name:en": "Manar Al Muna Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 674760135,
+  "bounds": {
+    "minlat": 21.4320508,
+    "minlon": 39.8571973,
+    "maxlat": 21.4323897,
+    "maxlon": 39.8575347
+  },
+  "tags": {
+    "building": "yes",
+    "name": "فندق رؤيا المنى 1",
+    "name:ar": "فندق رؤيا المنى 1",
+    "name:en": "Roya Al Muna Hotel 1",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 675159749,
+  "bounds": {
+    "minlat": 21.4279821,
+    "minlon": 39.8547801,
+    "maxlat": 21.4282236,
+    "maxlon": 39.8550395
+  },
+  "tags": {
+    "building": "yes",
+    "name": "درة منى",
+    "name:ar": "درة منى",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 676217873,
+  "bounds": {
+    "minlat": 21.4248925,
+    "minlon": 39.8557440,
+    "maxlat": 21.4255027,
+    "maxlon": 39.8565850
+  },
+  "tags": {
+    "alt_name": "Lulua Al-Mashaer Hotel 1",
+    "building": "hotel",
+    "building:levels": "24",
+    "name": "Lulua Almashaer Hotel 1",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 678290593,
+  "bounds": {
+    "minlat": 21.3885675,
+    "minlon": 39.8565358,
+    "maxlat": 21.3911778,
+    "maxlon": 39.8591201
+  },
+  "tags": {
+    "highway": "motorway",
+    "lanes": "3",
+    "maxspeed": "100",
+    "name": "Muzdalifah Road",
+    "name:en": "Muzdalifah Road",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 689221692,
+  "bounds": {
+    "minlat": 21.4244276,
+    "minlon": 39.8193720,
+    "maxlat": 21.4263781,
+    "maxlon": 39.8200961
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "name": "شارع جبل الكعبة",
+    "name:ar": "شارع جبل الكعبة",
+    "name:en": "Jabal Al Kaabah Street",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 715061903,
+  "bounds": {
+    "minlat": 21.4181466,
+    "minlon": 39.8823998,
+    "maxlat": 21.4184939,
+    "maxlon": 39.8828984
+  },
+  "tags": {
+    "amenity": "clinic",
+    "building": "yes",
+    "healthcare": "clinic",
+    "name": "مركز صحي منى 16",
+    "name:ar": "مركز صحي منى 16"
+  }
+},
+{
+  "type": "way",
+  "id": 715063833,
+  "bounds": {
+    "minlat": 21.4146227,
+    "minlon": 39.8866359,
+    "maxlat": 21.4148756,
+    "maxlon": 39.8868938
+  },
+  "tags": {
+    "amenity": "clinic",
+    "building": "yes",
+    "healthcare": "clinic",
+    "name": "مركز صحي منى 6",
+    "name:ar": "مركز صحي منى 6",
+    "name:en": "Clinic - 6 Health Care Center"
+  }
+},
+{
+  "type": "way",
+  "id": 715072278,
+  "bounds": {
+    "minlat": 21.4088620,
+    "minlon": 39.8881508,
+    "maxlat": 21.4090160,
+    "maxlon": 39.8883023
+  },
+  "tags": {
+    "amenity": "clinic",
+    "building": "yes",
+    "healthcare": "clinic",
+    "name": "مركز صحي منى 3",
+    "name:ar": "مركز صحي منى 3"
+  }
+},
+{
+  "type": "way",
+  "id": 715072636,
+  "bounds": {
+    "minlat": 21.4077515,
+    "minlon": 39.8911521,
+    "maxlat": 21.4079059,
+    "maxlon": 39.8913511
+  },
+  "tags": {
+    "amenity": "police",
+    "building": "yes",
+    "name": "شرطة شرق منى",
+    "name:ar": "شرطة شرق منى"
+  }
+},
+{
+  "type": "way",
+  "id": 718200601,
+  "bounds": {
+    "minlat": 21.4066868,
+    "minlon": 39.8930645,
+    "maxlat": 21.4069010,
+    "maxlon": 39.8933109
+  },
+  "tags": {
+    "amenity": "clinic",
+    "building": "yes",
+    "healthcare": "clinic",
+    "name": "مركز صحي منى 4",
+    "name:ar": "مركز صحي منى 4"
+  }
+},
+{
+  "type": "way",
+  "id": 720488873,
+  "bounds": {
+    "minlat": 21.3396644,
+    "minlon": 39.9516149,
+    "maxlat": 21.3452868,
+    "maxlon": 39.9589235
+  },
+  "tags": {
+    "highway": "primary",
+    "lanes": "4",
+    "name": "طريق 91 - طريق عرفات الدائري",
+    "name:ar": "طريق 91 - طريق عرفات الدائري",
+    "name:en": "Arafat Ring Road 91",
+    "oneway": "yes",
+    "ref": "91",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 721162661,
+  "bounds": {
+    "minlat": 21.4307068,
+    "minlon": 39.8327142,
+    "maxlat": 21.4309863,
+    "maxlon": 39.8329271
+  },
+  "tags": {
+    "building": "yes",
+    "name": "فندق جوهرة منى",
+    "name:ar": "فندق جوهرة منى",
+    "name:en": "Jawharat Mona Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 722802455,
+  "bounds": {
+    "minlat": 21.3465974,
+    "minlon": 39.9591690,
+    "maxlat": 21.3468566,
+    "maxlon": 39.9594196
+  },
+  "tags": {
+    "amenity": "clinic",
+    "building": "yes",
+    "healthcare": "clinic",
+    "name": "مركز صحي عرفات 7",
+    "name:ar": "مركز صحي عرفات 7"
+  }
+},
+{
+  "type": "way",
+  "id": 725172653,
+  "bounds": {
+    "minlat": 21.4174880,
+    "minlon": 39.8277135,
+    "maxlat": 21.4185418,
+    "maxlon": 39.8287175
+  },
+  "tags": {
+    "building": "yes",
+    "height": "40",
+    "name": "مركز خدمات المسجد الحرام",
+    "name:ar": "مركز خدمات المسجد الحرام",
+    "name:tk": "Mesjid-il Haram Hyzmat Merkezi",
+    "name:tr": "Mescid-il Haram Hizmet Merkezi",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 745913940,
+  "bounds": {
+    "minlat": 21.4234031,
+    "minlon": 39.8205791,
+    "maxlat": 21.4241708,
+    "maxlon": 39.8211614
+  },
+  "tags": {
+    "highway": "trunk",
+    "name": "شارع جبل الكعبة",
+    "name:ar": "شارع جبل الكعبة",
+    "name:en": "Jabal Al Kaabah Street",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 745913941,
+  "bounds": {
+    "minlat": 21.4242950,
+    "minlon": 39.8199662,
+    "maxlat": 21.4254818,
+    "maxlon": 39.8205900
+  },
+  "tags": {
+    "highway": "trunk",
+    "name": "شارع جبل الكعبة",
+    "name:ar": "شارع جبل الكعبة",
+    "name:en": "Jabal Al Kaabah Street",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 751427999,
+  "bounds": {
+    "minlat": 21.4287473,
+    "minlon": 39.8287400,
+    "maxlat": 21.4312187,
+    "maxlon": 39.8293355
+  },
+  "tags": {
+    "highway": "primary",
+    "name": "طريق المسجد الحرام",
+    "name:ar": "طريق المسجد الحرام",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 796320184,
+  "bounds": {
+    "minlat": 21.4212624,
+    "minlon": 39.8582408,
+    "maxlat": 21.4216201,
+    "maxlon": 39.8585957
+  },
+  "tags": {
+    "building": "yes",
+    "name": "برج منى الذهبي",
+    "name:ar": "برج منى الذهبي",
+    "name:en": "Mona Golden Tower",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 835547216,
+  "bounds": {
+    "minlat": 21.4238676,
+    "minlon": 39.8309857,
+    "maxlat": 21.4243177,
+    "maxlon": 39.8313264
+  },
+  "tags": {
+    "alt_name": "طريق غزة",
+    "alt_name:en": "Gaza Road",
+    "highway": "unclassified",
+    "incline": "down",
+    "name": "طريق المسجد الحرام",
+    "name:ar": "طريق المسجد الحرام",
+    "name:en": "Al Masjed Al Haram Road",
+    "oneway": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 941592852,
+  "bounds": {
+    "minlat": 21.4313249,
+    "minlon": 39.8543778,
+    "maxlat": 21.4316427,
+    "maxlon": 39.8547794
+  },
+  "tags": {
+    "alt_name": "Royal Al-Mashaer Hotel",
+    "building": "hotel",
+    "building:levels": "18",
+    "height": "50",
+    "name": "Royal Al Mashaer Hotel",
+    "old_name": "Murjan Al Royal Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1121142029,
+  "bounds": {
+    "minlat": 21.3837819,
+    "minlon": 39.8743752,
+    "maxlat": 21.3841237,
+    "maxlon": 39.8754944
+  },
+  "tags": {
+    "highway": "trunk",
+    "lanes": "3",
+    "maxspeed": "100",
+    "name": "Muzdalifah Road",
+    "name:en": "Muzdalifah Road",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1156168605,
+  "bounds": {
+    "minlat": 21.4177836,
+    "minlon": 39.8646365,
+    "maxlat": 21.4180656,
+    "maxlon": 39.8649012
+  },
+  "tags": {
+    "building": "yes",
+    "name": "نسك منى",
+    "name:ar": "نسك منى",
+    "phone": "+966 563 708 882",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1249259763,
+  "bounds": {
+    "minlat": 21.3993046,
+    "minlon": 39.8660953,
+    "maxlat": 21.4312081,
+    "maxlon": 39.9068892
+  },
+  "tags": {
+    "area": "yes",
+    "name": "منى",
+    "name:ar": "منى",
+    "name:en": "Mina",
+    "road_marking": "road"
+  }
+},
+{
+  "type": "way",
+  "id": 1288998006,
+  "bounds": {
+    "minlat": 21.3947093,
+    "minlon": 39.8502048,
+    "maxlat": 21.3957123,
+    "maxlon": 39.8526738
+  },
+  "tags": {
+    "demolished:highway": "primary",
+    "name": "Muzdalifah Road",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1288998007,
+  "bounds": {
+    "minlat": 21.3928379,
+    "minlon": 39.8532452,
+    "maxlat": 21.3941849,
+    "maxlon": 39.8552710
+  },
+  "tags": {
+    "highway": "motorway",
+    "lanes": "2",
+    "maxspeed": "100",
+    "name": "Muzdalifah Road",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1288998008,
+  "bounds": {
+    "minlat": 21.3941849,
+    "minlon": 39.8512381,
+    "maxlat": 21.3951671,
+    "maxlon": 39.8532452
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Muzdalifah Road",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1288998009,
+  "bounds": {
+    "minlat": 21.3951671,
+    "minlon": 39.8508009,
+    "maxlat": 21.3953743,
+    "maxlon": 39.8512381
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Muzdalifah Road",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1288998010,
+  "bounds": {
+    "minlat": 21.3953743,
+    "minlon": 39.8502048,
+    "maxlat": 21.3957123,
+    "maxlon": 39.8508009
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Muzdalifah Road",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1288998011,
+  "bounds": {
+    "minlat": 21.3953176,
+    "minlon": 39.8499871,
+    "maxlat": 21.3957050,
+    "maxlon": 39.8506955
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "Muzdalifah Road",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1288998012,
+  "bounds": {
+    "minlat": 21.3951213,
+    "minlon": 39.8506955,
+    "maxlat": 21.3953176,
+    "maxlon": 39.8511027
+  },
+  "tags": {
+    "highway": "primary",
+    "name": "Muzdalifah Road",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1288998013,
+  "bounds": {
+    "minlat": 21.3933567,
+    "minlon": 39.8538548,
+    "maxlat": 21.3937496,
+    "maxlon": 39.8543470
+  },
+  "tags": {
+    "demolished:highway": "primary",
+    "name": "Muzdalifah Road",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1288998014,
+  "bounds": {
+    "minlat": 21.3911778,
+    "minlon": 39.8538548,
+    "maxlat": 21.3937496,
+    "maxlon": 39.8565358
+  },
+  "tags": {
+    "highway": "motorway",
+    "name": "Muzdalifah Road",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1288998038,
+  "bounds": {
+    "minlat": 21.3971844,
+    "minlon": 39.8481939,
+    "maxlat": 21.3978125,
+    "maxlon": 39.8485264
+  },
+  "tags": {
+    "highway": "primary",
+    "name": "Muzdalifah Road",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1373300685,
+  "bounds": {
+    "minlat": 21.4289373,
+    "minlon": 39.8294335,
+    "maxlat": 21.4303803,
+    "maxlon": 39.8294537
+  },
+  "tags": {
+    "highway": "primary",
+    "name": "طريق المسجد الحرام",
+    "name:ar": "طريق المسجد الحرام",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1373583509,
+  "bounds": {
+    "minlat": 21.3848453,
+    "minlon": 39.8777987,
+    "maxlat": 21.3859065,
+    "maxlon": 39.8811875
+  },
+  "tags": {
+    "highway": "trunk",
+    "lanes": "3",
+    "maxspeed": "100",
+    "name": "Muzdalifah Road",
+    "name:en": "Muzdalifah Road",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1373583511,
+  "bounds": {
+    "minlat": 21.3841237,
+    "minlon": 39.8754944,
+    "maxlat": 21.3848453,
+    "maxlon": 39.8777987
+  },
+  "tags": {
+    "highway": "trunk",
+    "lanes": "3",
+    "maxspeed": "100",
+    "name": "Muzdalifah Road",
+    "name:en": "Muzdalifah Road",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1373583513,
+  "bounds": {
+    "minlat": 21.3826316,
+    "minlon": 39.8679919,
+    "maxlat": 21.3837819,
+    "maxlon": 39.8743752
+  },
+  "tags": {
+    "highway": "motorway",
+    "lanes": "3",
+    "maxspeed": "100",
+    "name": "Muzdalifah Road",
+    "name:en": "Muzdalifah Road",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1373617597,
+  "bounds": {
+    "minlat": 21.3836151,
+    "minlon": 39.8732995,
+    "maxlat": 21.3839115,
+    "maxlon": 39.8743236
+  },
+  "tags": {
+    "highway": "motorway",
+    "lanes": "3",
+    "maxspeed": "100",
+    "name": "Muzdalifah Street",
+    "name:en": "Muzdalifah Street",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1373617598,
+  "bounds": {
+    "minlat": 21.3839115,
+    "minlon": 39.8743236,
+    "maxlat": 21.3842476,
+    "maxlon": 39.8754627
+  },
+  "tags": {
+    "highway": "trunk",
+    "lanes": "3",
+    "maxspeed": "100",
+    "name": "Muzdalifah Street",
+    "name:en": "Muzdalifah Street",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1373617601,
+  "bounds": {
+    "minlat": 21.3844692,
+    "minlon": 39.8761268,
+    "maxlat": 21.3866730,
+    "maxlon": 39.8831360
+  },
+  "tags": {
+    "highway": "trunk",
+    "lanes": "3",
+    "maxspeed": "100",
+    "name": "Muzdalifah Street",
+    "name:en": "Muzdalifah Street",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1373617602,
+  "bounds": {
+    "minlat": 21.3878326,
+    "minlon": 39.8869044,
+    "maxlat": 21.3913500,
+    "maxlon": 39.8964959
+  },
+  "tags": {
+    "highway": "primary",
+    "name": "Muzdalifah Street",
+    "name:en": "Muzdalifah Street",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1373652430,
+  "bounds": {
+    "minlat": 21.3842476,
+    "minlon": 39.8754627,
+    "maxlat": 21.3844692,
+    "maxlon": 39.8761268
+  },
+  "tags": {
+    "highway": "trunk",
+    "lanes": "3",
+    "maxspeed": "100",
+    "name": "Muzdalifah Street",
+    "name:en": "Muzdalifah Street",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1377422823,
+  "bounds": {
+    "minlat": 21.3331892,
+    "minlon": 39.9561698,
+    "maxlat": 21.3793226,
+    "maxlon": 39.9970903
+  },
+  "tags": {
+    "addr:city": "Mecca",
+    "addr:street": "Arafat, Mecca",
+    "alt_name": "`Arafat",
+    "int_name": "Arafat",
+    "landuse": "religious",
+    "loc_name": "‘Arafāt",
+    "name": "عرفات",
+    "name:ar": "عرفات",
+    "name:de": "Arafat",
+    "name:en": "Arafat",
+    "name:fa": "عرفات",
+    "name:fr": "Arafat",
+    "name:tr": "Arafat",
+    "reg_name": "Arafāt",
+    "religion": "muslim",
+    "wikidata": "Q16912386"
+  }
+},
+{
+  "type": "relation",
+  "id": 1472531,
+  "bounds": {
+    "minlat": 21.4207548,
+    "minlon": 39.8202194,
+    "maxlat": 21.4286800,
+    "maxlon": 39.8277915
+  },
+  "tags": {
+    "addr:city": "مكة",
+    "alt_name:el": "Μασγίντ αλ-Χαράμ",
+    "alt_name:en": "Masjid al-Haram",
+    "alt_name:ur": "مسجد الحرام",
+    "building": "mosque",
+    "building:levels": "2",
+    "building:levels:underground": "1",
+    "building:material": "marble",
+    "height": "21",
+    "image": "File:Masjidul-HaramAerialView_(cropped).jpg",
+    "int_name": "Al Masjid al Haram",
+    "layer": "2",
+    "name": "المسجد الحرام",
+    "name:ar": "المسجد الحرام",
+    "name:ckb": "مزگەوتی حەرام",
+    "name:cs": "Al-Masdžid al-Harám",
+    "name:cy": "Mosg Al-Haram",
+    "name:de": "Al-Masdschid al-Haram",
+    "name:el": "Μεγάλο Τέμενος",
+    "name:en": "Great Mosque of Mecca",
+    "name:es": "Mezquita al Haram",
+    "name:fa": "مسجد الحرام",
+    "name:fr": "Masdjid al Haram",
+    "name:hi": "मस्जिद अल-हरम",
+    "name:hr": "Mesdžidul-haram",
+    "name:ml": "മസ്ജിദുൽ ഹറാം",
+    "name:ru": "Аль-Харам",
+    "name:tk": "Mesjid-il Haram",
+    "name:tr": "Mescid-i Haram",
+    "name:ur": "مسجد حرام",
+    "roof:colour": "white",
+    "roof:levels": "1",
+    "roof:material": "marble",
+    "roof:shape": "flat",
+    "type": "multipolygon",
+    "wheelchair": "yes",
+    "wikidata": "Q428858"
+  }
+},
+{
+  "type": "relation",
+  "id": 7661452,
+  "bounds": {
+    "minlat": 21.3369021,
+    "minlon": 39.9749764,
+    "maxlat": 21.3369588,
+    "maxlon": 39.9754184
+  },
+  "tags": {
+    "name": "محطة عرفات رقم 1",
+    "name:ar": "محطة عرفات رقم 1",
+    "name:en": "Arafat 1",
+    "public_transport": "stop_area",
+    "type": "public_transport"
+  }
+},
+{
+  "type": "relation",
+  "id": 7661453,
+  "bounds": {
+    "minlat": 21.3414507,
+    "minlon": 39.9687975,
+    "maxlat": 21.3414840,
+    "maxlon": 39.9690282
+  },
+  "tags": {
+    "name": "محطة عرفات رقم 2",
+    "name:ar": "محطة عرفات رقم 2",
+    "name:en": "Arafat 2",
+    "public_transport": "stop_area",
+    "type": "public_transport"
+  }
+},
+{
+  "type": "relation",
+  "id": 7661454,
+  "bounds": {
+    "minlat": 21.3458300,
+    "minlon": 39.9609896,
+    "maxlat": 21.3462078,
+    "maxlon": 39.9612224
+  },
+  "tags": {
+    "name": "محطة عرفات رقم 3",
+    "name:ar": "محطة عرفات رقم 3",
+    "name:en": "Arafat 3",
+    "public_transport": "stop_area",
+    "type": "public_transport"
+  }
+},
+{
+  "type": "relation",
+  "id": 7661455,
+  "bounds": {
+    "minlat": 21.3789163,
+    "minlon": 39.9176986,
+    "maxlat": 21.3789485,
+    "maxlon": 39.9179715
+  },
+  "tags": {
+    "name": "محطة مزدلفة رقم 1",
+    "name:ar": "محطة مزدلفة رقم 1",
+    "name:en": "Muzdalifah 1",
+    "public_transport": "stop_area",
+    "type": "public_transport"
+  }
+},
+{
+  "type": "relation",
+  "id": 7661456,
+  "bounds": {
+    "minlat": 21.3830287,
+    "minlon": 39.9067503,
+    "maxlat": 21.3832784,
+    "maxlon": 39.9069322
+  },
+  "tags": {
+    "name": "محطة مزدلفة رقم 2",
+    "name:ar": "محطة مزدلفة رقم 2",
+    "name:en": "Muzdalifah 2",
+    "public_transport": "stop_area",
+    "type": "public_transport"
+  }
+},
+{
+  "type": "relation",
+  "id": 7661457,
+  "bounds": {
+    "minlat": 21.3905913,
+    "minlon": 39.9001704,
+    "maxlat": 21.3914015,
+    "maxlon": 39.9004901
+  },
+  "tags": {
+    "name": "محطة مزدلفة رقم 3",
+    "name:ar": "محطة مزدلفة رقم 3",
+    "name:en": "Muzdalifah 3",
+    "public_transport": "stop_area",
+    "type": "public_transport"
+  }
+},
+{
+  "type": "relation",
+  "id": 7661458,
+  "bounds": {
+    "minlat": 21.3991802,
+    "minlon": 39.8978662,
+    "maxlat": 21.3995990,
+    "maxlon": 39.8978933
+  },
+  "tags": {
+    "name": "محطة منى رقم 1",
+    "name:ar": "محطة منى رقم 1",
+    "name:en": "Mina 1",
+    "public_transport": "stop_area",
+    "type": "public_transport"
+  }
+},
+{
+  "type": "relation",
+  "id": 7661459,
+  "bounds": {
+    "minlat": 21.4042121,
+    "minlon": 39.8912638,
+    "maxlat": 21.4044709,
+    "maxlon": 39.8921974
+  },
+  "tags": {
+    "name": "محطة منى رقم 2",
+    "name:ar": "محطة منى رقم 2",
+    "name:en": "Mina 2",
+    "public_transport": "stop_area",
+    "type": "public_transport"
+  }
+},
+{
+  "type": "relation",
+  "id": 7661460,
+  "bounds": {
+    "minlat": 21.4183490,
+    "minlon": 39.8706331,
+    "maxlat": 21.4184155,
+    "maxlon": 39.8706879
+  },
+  "tags": {
+    "name": "الجمرات",
+    "name:en": "Jamarat (Mina 3)",
+    "public_transport": "stop_area",
+    "type": "public_transport"
+  }
+},
+{
+  "type": "relation",
+  "id": 11321727,
+  "bounds": {
+    "minlat": 21.4207548,
+    "minlon": 39.8202194,
+    "maxlat": 21.4286800,
+    "maxlon": 39.8277915
+  },
+  "tags": {
+    "addr:city": "مكة",
+    "alt_name:ur": "مسجد الحرام",
+    "amenity": "place_of_worship",
+    "int_name": "Al Masjid al Haram",
+    "name": "المسجد الحرام",
+    "name:ar": "المسجد الحرام",
+    "name:ckb": "مزگەوتی حەرام",
+    "name:cs": "Al-Masdžid al-Harám",
+    "name:cy": "Mosg al-Haram",
+    "name:de": "Al-Masdschid al-Haram",
+    "name:en": "Grand Mosque of Mecca",
+    "name:es": "Mezquita al Haram",
+    "name:fa": "مسجد الحرام",
+    "name:fr": "Masdjid al Haram",
+    "name:he": "מסגד אל-חראם",
+    "name:hi": "मक्का भव्य मस्जिद",
+    "name:hr": "Mesdžidul-haram",
+    "name:ml": "മസ്ജിദുൽ ഹറാം",
+    "name:tr": "Mescid-i Haram",
+    "name:ur": "مسجد حرام",
+    "religion": "muslim",
+    "type": "multipolygon",
+    "wheelchair": "yes",
+    "wikidata": "Q428858",
+    "wikimedia_commons": "File:Great Mosque of Mecca.jpg",
+    "wikipedia": "ar:المسجد الحرام"
+  }
+},
+{
+  "type": "relation",
+  "id": 12787867,
+  "bounds": {
+    "minlat": 21.4207671,
+    "minlon": 39.8202194,
+    "maxlat": 21.4286800,
+    "maxlon": 39.8276441
+  },
+  "tags": {
+    "alt_name:en": "Great Mosque of Mecca",
+    "name": "مبنى المسجد الحرام",
+    "name:ar": "مبنى المسجد الحرام",
+    "name:cy": "Adeilad Mosg Al-Haram",
+    "name:en": "Masjid al-Haram",
+    "name:fr": "Bâtiment de la Mosquée al-Harâm",
+    "name:nl": "Al-Masjid al-Haram",
+    "name:tk": "Mesjid-i Haram Gurluşygy",
+    "name:tr": "Mescid-i Haram Binası",
+    "type": "building"
+  }
+},
+{
+  "type": "relation",
+  "id": 12790673,
+  "bounds": {
+    "minlat": 21.4215950,
+    "minlon": 39.8267195,
+    "maxlat": 21.4254824,
+    "maxlon": 39.8277915
+  },
+  "tags": {
+    "building:colour": "#897e62",
+    "building:levels": "3",
+    "building:levels:roof": "1",
+    "building:levels:underground": "1",
+    "building:material": "marble",
+    "building:part": "yes",
+    "height": "30",
+    "name": "المسعى",
+    "name:ar": "المسعى",
+    "name:en": "Al Masaa",
+    "name:ml": "അൽ മസാഅ",
+    "name:ur": "مسعی",
+    "roof:colour": "#fafafa",
+    "type": "multipolygon",
+    "wikidata": "Q900671"
+  }
+}
 
-## What to do
-
-Retry your request using exponential backoff: wait a short interval, then retry.
-If the request fails again, double the wait time and retry again.
-
-## For heavy or automated use
-
-This public endpoint is intended for browser-based and human-operated tools.
-For automated or high-volume use, run a local Overpass API instance:
-
-https://github.com/b1tw153/Overpass-API/blob/main/README.md
+  ]
+}
