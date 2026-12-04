@@ -260,6 +260,10 @@ fun editMyDuas(a: Activity, after: () -> Unit) {
 
 /** صفة العمرة: الخطوات + المعقّب */
 class UmrahActivity : Activity() {
+    private var whereNow: WhereNow? = null
+    override fun onPause() { super.onPause(); whereNow?.stop() }
+    override fun onResume() { super.onResume(); if (checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED) whereNow?.start() }
+    override fun onRequestPermissionsResult(r: Int, p: Array<out String>, g: IntArray) { super.onRequestPermissionsResult(r, p, g); if (r == 61 && g.any { it == android.content.pm.PackageManager.PERMISSION_GRANTED }) whereNow?.start() }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val d = resources.displayMetrics.density
@@ -295,6 +299,8 @@ class UmrahActivity : Activity() {
         col.addView(tv("🕋 صفة العمرة", 30f, C_GOLD, true).apply { gravity = Gravity.CENTER; setPadding(0, dp(8), 0, 0) })
         col.addView(tv("على هدي النبي ﷺ، وكل دعاء معه مصدره", 13f, 0xFFA9BDB4.toInt()).apply { gravity = Gravity.CENTER })
 
+        whereNow = WhereNow(this)
+        col.addView(whereNow!!.view, LinearLayout.LayoutParams(-1, -2).also { it.topMargin = dp(14) })
         val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(0, dp(16), 0, dp(6)) }
         row.addView(bigBtn("🔄 معقّب الطواف", "7 أشواط + أدعية كل شوط") {
             startActivity(Intent(this, UmrahTrackerActivity::class.java).putExtra("mode", "tawaf"))
@@ -501,10 +507,10 @@ class UmrahTrackerActivity : Activity(), SensorEventListener, LocationListener {
         col.addView(card, LinearLayout.LayoutParams(-1, -2).also { it.topMargin = dp(14) })
 
         // مساعد الـ GPS
-        gpsBtn = pill("📡 تشغيل العدّ التلقائي بالـ GPS (تجريبي)", false) { toggleGps() }
+        gpsBtn = pill("📡 تشغيل العدّ التلقائي بالموقع (تجريبي)", false) { toggleGps() }
         col.addView(gpsBtn, LinearLayout.LayoutParams(-1, -2).also { it.topMargin = dp(14) })
-        gpsTv = tv(if (sai) "ابدأ من الصفا ثم شغّله. يعدّ الشوط إذا وصلت المروة (أكثر من 300م) أو رجعت للصفا."
-            else "شغّله وأنت على خط الحجر الأسود. يعدّ الشوط إذا لفّيت 360° حول الكعبة.\nالعدّ اليدوي هو الأدق — الـ GPS داخل الحرم يضعف أحياناً.", 12f, 0xFFA9BDB4.toInt())
+        gpsTv = tv(if (sai) "يعرف مكانك على المسعى بإحداثيات الصفا والمروة الدقيقة، ويعدّ الشوط إذا وصلت طرفه."
+            else "شغّله وأنت على خط الحجر الأسود. يعدّ الشوط إذا لفّيت 360° حول الكعبة (GPS + واي فاي).\nالعدّ اليدوي هو الأدق — الـ GPS داخل الحرم يضعف أحياناً.", 12f, 0xFFA9BDB4.toInt())
         col.addView(gpsTv)
         col.addView(pill("📖 صفة العمرة كاملة", false) { startActivity(Intent(this, UmrahActivity::class.java)) },
             LinearLayout.LayoutParams(-1, -2).also { it.topMargin = dp(14) })
@@ -619,24 +625,26 @@ class UmrahTrackerActivity : Activity(), SensorEventListener, LocationListener {
 
     // ---------------- GPS ----------------
     @android.annotation.SuppressLint("MissingPermission")
+    private var precise: PreciseLocation? = null
+    private var saiPos = -1f          // آخر موقع معروف على المسعى (0 الصفا – 1 المروة)
+
     private fun toggleGps() {
         if (gpsOn) { stopGps(); return }
         if (checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
             requestPermissions(arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION), 51); return
         }
-        val m = getSystemService(LocationManager::class.java) ?: return
-        if (!m.isProviderEnabled(LocationManager.GPS_PROVIDER)) { gpsTv.text = "⚠️ شغّل الموقع (GPS) أول"; return }
-        lm = m
-        m.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000L, 0f, this)
-        gpsOn = true; lastAngle = Float.NaN; swept = 0f
+        val pl = PreciseLocation(this) { la, ln, acc -> onFix(la, ln, acc) }
+        if (!pl.start()) { gpsTv.text = "⚠️ شغّل الموقع (GPS) أول، ويفضّل الواي فاي كمان (يحسّن الدقة داخل الحرم)"; return }
+        precise = pl
+        gpsOn = true; lastAngle = Float.NaN; swept = 0f; saiPos = -1f
         gpsBtn.text = "⏹ إيقاف العدّ التلقائي"
-        gpsTv.text = "📡 جاري التقاط الإشارة…"
+        gpsTv.text = "📡 جاري التقاط الإشارة (GPS + واي فاي)…"
     }
 
     private fun stopGps() {
-        try { lm?.removeUpdates(this) } catch (e: Exception) { }
+        precise?.stop(); precise = null
         gpsOn = false
-        gpsBtn.text = "📡 تشغيل العدّ التلقائي بالـ GPS (تجريبي)"
+        gpsBtn.text = "📡 تشغيل العدّ التلقائي بالموقع (تجريبي)"
         render()
     }
 
@@ -646,35 +654,44 @@ class UmrahTrackerActivity : Activity(), SensorEventListener, LocationListener {
         if (requestCode == 52 && grantResults.any { it == android.content.pm.PackageManager.PERMISSION_GRANTED }) startCompassLocation()
     }
 
-    override fun onLocationChanged(loc: Location) {
-        lastLat = loc.latitude; lastLng = loc.longitude
+    override fun onLocationChanged(loc: Location) { }
+
+    /** موقع مصفّى ودقيق */
+    private fun onFix(lat: Double, lng: Double, acc: Float) {
+        lastLat = lat; lastLng = lng
         updateQibla()
         if (!gpsOn || count >= 7) return
-        val acc = if (loc.hasAccuracy()) loc.accuracy else 99f
-        if (acc > 30f) { gpsTv.text = "📡 الإشارة ضعيفة (±${acc.toInt()}م) — اعتمد على العدّ اليدوي"; return }
+        val where = Mashaer.where(lat, lng)
+        if (acc > 25f) { gpsTv.text = "📡 الإشارة ضعيفة (±${acc.toInt()}م) — اعتمد على العدّ اليدوي\n${where.text}"; return }
         if (sai) {
-            val a = saiAnchor
-            if (a == null) { saiAnchor = loc; saiFar = false; gpsTv.text = "📍 سجّلت نقطة الصفا (±${acc.toInt()}م)"; return }
-            val dist = a.distanceTo(loc)
-            gpsTv.text = "📡 تبعد عن الصفا ${dist.toInt()}م (±${acc.toInt()}م)"
-            // من الصفا للمروة: نوصل أبعد من 300م • ومن المروة للصفا: نرجع أقل من 70م
+            // نعرف مكانك على المسعى بالضبط من إحداثيات الصفا والمروة
+            val (t, side) = Mashaer.saiProgress(lat, lng)
+            if (side > 45f) { gpsTv.text = "📍 أنت مو في المسعى (${side.toInt()}م عن خطه)\n${where.text}"; return }
+            saiPos = t
             val toMarwa = count % 2 == 0
-            if (toMarwa && dist > 300f) addLap(manual = false)
-            else if (!toMarwa && dist < 70f) addLap(manual = false)
+            val legPct = if (toMarwa) t else 1f - t
+            ring.lapProgress = legPct.coerceIn(0f, 1f)
+            val m = (t.coerceIn(0f, 1f) * 377).toInt()
+            gpsTv.text = "📡 ${if (toMarwa) "باقي للمروة" else "باقي للصفا"} ${if (toMarwa) 377 - m else m} م • الدقة ±${acc.toInt()}م"
+            // الوصول: داخل آخر 6% من الطرف (≈ 22م) — نعدّ الشوط
+            if (toMarwa && t > 0.94f) addLap(manual = false)
+            else if (!toMarwa && t < 0.06f) addLap(manual = false)
         } else {
-            val k = Location("k").apply { latitude = QiblaMath.KAABA_LAT; longitude = QiblaMath.KAABA_LNG }
-            val dist = k.distanceTo(loc)
+            val k = Location("k").apply { latitude = Mashaer.KAABA_LAT; longitude = Mashaer.KAABA_LNG }
+            val me = Location("m").apply { latitude = lat; longitude = lng }
+            val dist = k.distanceTo(me)
             if (dist > 300f) { gpsTv.text = "📡 أنت بعيد عن المطاف (${dist.toInt()}م)"; return }
-            // الزاوية حول الكعبة (الطواف عكس عقارب الساعة)
-            val ang = k.bearingTo(loc)
+            val ang = k.bearingTo(me)
             if (!lastAngle.isNaN()) {
                 var dA = ang - lastAngle
                 if (dA > 180) dA -= 360; if (dA < -180) dA += 360
-                if (abs(dA) < 60f) swept += -dA       // نتجاهل القفزات الكبيرة (أخطاء GPS)
-                if (swept < -40f) swept = 0f            // رجوع للخلف = أخطاء
+                // كلما قربت من الكعبة الزاوية تتغير أسرع؛ نتجاهل القفزات غير المنطقية
+                val maxJump = if (dist < 40f) 70f else 45f
+                if (abs(dA) < maxJump) swept += -dA
+                if (swept < -40f) swept = 0f
             }
             lastAngle = ang
-            gpsTv.text = "📡 الشوط ${Fmt.num(count + 1)}: ${((swept / 360f) * 100).toInt().coerceIn(0, 100)}% (±${acc.toInt()}م)"
+            gpsTv.text = "📡 الشوط ${Fmt.num(count + 1)}: ${((swept / 360f) * 100).toInt().coerceIn(0, 100)}% • تبعد عن الكعبة ${dist.toInt()}م • ±${acc.toInt()}م"
             if (swept >= 355f) addLap(manual = false)
             ring.lapProgress = (swept / 360f).coerceIn(0f, 1f)
         }
@@ -721,7 +738,7 @@ class UmrahTrackerActivity : Activity(), SensorEventListener, LocationListener {
 
     override fun onDestroy() {
         h.removeCallbacksAndMessages(null)
-        if (gpsOn) try { lm?.removeUpdates(this) } catch (e: Exception) { }
+        precise?.stop()
         super.onDestroy()
     }
 

@@ -30,8 +30,8 @@ import kotlin.math.min
 import kotlin.math.sin
 
 object QiblaMath {
-    const val KAABA_LAT = 21.422487
-    const val KAABA_LNG = 39.826206
+    const val KAABA_LAT = 21.422516
+    const val KAABA_LNG = 39.826182
     const val AQSA_LAT = 31.776100
     const val AQSA_LNG = 35.235800
 

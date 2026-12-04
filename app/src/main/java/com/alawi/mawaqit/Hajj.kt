@@ -63,6 +63,10 @@ object Hajj {
 }
 
 class HajjActivity : Activity() {
+    private var whereNow: WhereNow? = null
+    override fun onPause() { super.onPause(); whereNow?.stop() }
+    override fun onResume() { super.onResume(); if (checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED) whereNow?.start() }
+    override fun onRequestPermissionsResult(r: Int, p: Array<out String>, g: IntArray) { super.onRequestPermissionsResult(r, p, g); if (r == 61 && g.any { it == android.content.pm.PackageManager.PERMISSION_GRANTED }) whereNow?.start() }
     private val sp by lazy { getSharedPreferences("hajj", MODE_PRIVATE) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -87,6 +91,9 @@ class HajjActivity : Activity() {
         col.addView(Nav.back(this), LinearLayout.LayoutParams(-1, -2))
         col.addView(tv("🕋 دليل الحج", 30f, C_GOLD, true).apply { gravity = Gravity.CENTER })
         col.addView(tv("يوماً بيوم على هدي النبي ﷺ «خذوا عني مناسككم» (مسلم)", 13f, 0xFFA9BDB4.toInt()).apply { gravity = Gravity.CENTER })
+
+        whereNow = WhereNow(this)
+        col.addView(whereNow!!.view, LinearLayout.LayoutParams(-1, -2).also { it.topMargin = dp(14) })
 
         val types = card()
         types.addView(tv("📌 أنواع النسك", 18f, C_GOLD, true))
