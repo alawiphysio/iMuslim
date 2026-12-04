@@ -696,37 +696,31 @@ class MainActivity : Activity() {
         root.addView(smartCard, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).also { it.topMargin = dp(8) })
         fillSmart()
 
-        // 🕋 العمرة
-        val umrahTile = LinearLayout(this).apply {
+        // 🧰 أدوات المسلم: العمرة • الحج • الزكاة • القضاء
+        fun tool(icon: String, title: String, sub: String, onClick: () -> Unit): View = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(16), dp(14), dp(16), dp(14))
-            background = rounded(0xCC0F2E27.toInt(), 20f, 0x66D9B44A)
-            addView(tv("🕋", 30f, TEXT))
+            setPadding(dp(12), dp(12), dp(12), dp(12))
+            background = rounded(Look.cardColor(this@MainActivity), 20f, 0x66D9B44A)
+            addView(tv(icon, 26f, TEXT))
             addView(LinearLayout(this@MainActivity).apply {
-                orientation = LinearLayout.VERTICAL; setPadding(dp(12), 0, dp(12), 0)
-                addView(tv("العمرة", 17f, GOLD, true))
-                addView(tv("صفة العمرة • أدعية كل شوط • معقّب الطواف والسعي", 12f, MUTED))
+                orientation = LinearLayout.VERTICAL; setPadding(dp(8), 0, 0, 0)
+                addView(tv(title, 15f, GOLD, true))
+                addView(tv(sub, 11f, MUTED).also { it.maxLines = 2 })
             }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-            addView(tv("‹", 26f, GOLD, true))
-            setOnClickListener { startActivity(Intent(this@MainActivity, UmrahActivity::class.java)) }
+            setOnClickListener { onClick() }
             Press.apply(this)
         }
-        root.addView(umrahTile, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).also { it.topMargin = dp(8) })
-        val zakatTile = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(16), dp(14), dp(16), dp(14))
-            background = rounded(0xCC0F2E27.toInt(), 20f, 0x66D9B44A)
-            addView(tv("💰", 30f, TEXT))
-            addView(LinearLayout(this@MainActivity).apply {
-                orientation = LinearLayout.VERTICAL; setPadding(dp(12), 0, dp(12), 0)
-                addView(tv("حاسبة الزكاة", 17f, GOLD, true))
-                addView(tv("النقود والذهب والفضة والتجارة • سعر الذهب مباشر", 12f, MUTED))
-            }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-            addView(tv("‹", 26f, GOLD, true))
-            setOnClickListener { startActivity(Intent(this@MainActivity, ZakatActivity::class.java)) }
-            Press.apply(this)
+        val tools = listOf(
+            tool("🕋", "العمرة", "الصفة • أدعية الأشواط • المعقّب") { startActivity(Intent(this, UmrahActivity::class.java)) },
+            tool("⛺", "الحج", "يوماً بيوم • رمي الجمرات") { startActivity(Intent(this, HajjActivity::class.java)) },
+            tool("💰", "الزكاة", "حاسبة بسعر الذهب المباشر") { startActivity(Intent(this, ZakatActivity::class.java)) },
+            tool("🕰️", "قضاء الفوائت", "عدّاد الصلوات الفائتة") { startActivity(Intent(this, QadaActivity::class.java)) }
+        )
+        for (r in 0 until 2) {
+            val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            for (c in 0 until 2) row.addView(tools[r * 2 + c], LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f).also { if (c == 0) it.marginEnd = dp(8) })
+            root.addView(row, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).also { it.topMargin = dp(8) })
         }
-        root.addView(zakatTile, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).also { it.topMargin = dp(8) })
 
         // آية اليوم
         val (aS, aA) = AyahOfDay.pick(this)
@@ -1186,7 +1180,7 @@ class MainActivity : Activity() {
                 startActivity(Intent(this, QuranActivity::class.java))
             })
             Season.DHUL_HIJJAH, Season.ARAFAH, Season.EID_ADHA -> {
-                seasonCard.addView(button("🕋 دليل المناسك") { showManasik() })
+                seasonCard.addView(button("🕋 دليل الحج يوماً بيوم") { startActivity(Intent(this, HajjActivity::class.java)) })
                 seasonCard.addView(button("🤲 أدعية الحج والعمرة", outline = true) {
                     startActivity(Intent(this, AdhkarReaderActivity::class.java).putExtra("cat", 115)
                         .putExtra("title", "أدعية الحج والعمرة").putExtra("cats", (115..121).toList().toIntArray()))
