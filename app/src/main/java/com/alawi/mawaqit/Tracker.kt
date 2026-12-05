@@ -70,6 +70,7 @@ class PrayerActionReceiver : BroadcastReceiver() {
         val p = Prayer.byKey(intent.getStringExtra(Scheduler.EXTRA_PRAYER)) ?: return
         val day = intent.getStringExtra("day") ?: Tracker.dayKey(System.currentTimeMillis())
         Tracker.set(ctx, day, p, intent.getIntExtra("v", 1))
+        SalatWidget.update(ctx)
         ctx.getSystemService(android.app.NotificationManager::class.java)?.cancel(intent.getIntExtra("nid", 0))
     }
 }

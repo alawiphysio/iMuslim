@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="qibla" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/sc_qibla">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.alawi.mawaqit" android:targetClass="com.alawi.mawaqit.QiblaActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="quran" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/sc_quran">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.alawi.mawaqit" android:targetClass="com.alawi.mawaqit.QuranActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="adhkar" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/sc_adhkar">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.alawi.mawaqit" android:targetClass="com.alawi.mawaqit.QuickActionActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="tasbih" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/sc_tasbih">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.alawi.mawaqit" android:targetClass="com.alawi.mawaqit.TasbihActivity" />
+    </shortcut>
+</shortcuts>

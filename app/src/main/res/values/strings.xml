@@ -3,6 +3,12 @@
     <string name="app_name">i.Muslim</string>
     <string name="widget_name">مواقيت الصلاة</string>
     <string name="tasbih_widget">المسبحة</string>
+    <string name="salat_widget">صلواتي اليوم (اضغط الصلاة لتسجيلها)</string>
+    <string name="quick_widget">اختصارات سريعة (أذكار، قبلة، مصحف…)</string>
+    <string name="sc_qibla">القبلة</string>
+    <string name="sc_quran">المصحف</string>
+    <string name="sc_adhkar">أذكار بالصوت</string>
+    <string name="sc_tasbih">المسبحة</string>
     <string name="big_widget">الصلاة القادمة بخط كبير (للشاشة الخارجية)</string>
     <string name="bar_widget">شريط العدّ التنازلي (ساعة:دقيقة:ثانية)</string>
     <string name="small_widget">الصلاة القادمة (صغيرة)</string>

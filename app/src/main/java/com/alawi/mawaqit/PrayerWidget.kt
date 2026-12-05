@@ -57,6 +57,7 @@ class PrayerWidget : AppWidgetProvider() {
             val ids = mgr.getAppWidgetIds(ComponentName(ctx, PrayerWidget::class.java)) ?: IntArray(0)
             val small = mgr.getAppWidgetIds(ComponentName(ctx, CompactWidget::class.java)) ?: IntArray(0)
             val bars = mgr.getAppWidgetIds(ComponentName(ctx, BarWidget::class.java)) ?: IntArray(0)
+            try { SalatWidget.update(ctx); QuickWidget.update(ctx) } catch (e: Exception) { }
             val bigs = mgr.getAppWidgetIds(ComponentName(ctx, BigWidget::class.java)) ?: IntArray(0)
             if (bigs.isNotEmpty()) try { mgr.updateAppWidget(bigs, buildBig(ctx, System.currentTimeMillis())) } catch (e: Exception) { }
             if (bars.isNotEmpty()) {

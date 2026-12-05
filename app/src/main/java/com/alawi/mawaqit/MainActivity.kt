@@ -837,6 +837,7 @@ class MainActivity : Activity() {
                 rowMark[p] = mark
                 row.setOnClickListener {
                     val v = Tracker.cycle(this, Tracker.dayKey(System.currentTimeMillis()), p)
+                    SalatWidget.update(this)
                     it.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY)
                     toast(when (v) { 1 -> "✓ صليت ${p.ar}"; 2 -> "👥 صليت ${p.ar} في جماعة"; else -> "تم إلغاء التأشير" })
                     refresh()
