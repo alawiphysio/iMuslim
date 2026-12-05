@@ -358,6 +358,27 @@ class KhatmaPlanActivity : Screen() {
 class KidsActivity : Screen() {
     private val sp by lazy { getSharedPreferences("kids", MODE_PRIVATE) }
     private lateinit var starsTv: TextView
+    private val playBtns = HashMap<Int, TextView>()
+    private val h = android.os.Handler(android.os.Looper.getMainLooper())
+    private var repeatOn = false
+
+    private fun isPlaying(n: Int) = QuranPlayer.surah == n && (QuranPlayer.playing || QuranPlayer.preparing) && QuranPlayer.singleAyah == 0
+
+    /** نحدّث أزرار التشغيل/الإيقاف، ونعيد السورة لو التكرار شغّال */
+    private var lastPlayed = 0
+    private val sync = object : Runnable {
+        override fun run() {
+            for ((n, b) in playBtns) b.text = if (isPlaying(n)) "⏸" else "▶"
+            if (repeatOn && lastPlayed > 0 && !QuranPlayer.playing && !QuranPlayer.preparing) QuranPlayer.play(this@KidsActivity, lastPlayed, 1)
+            h.postDelayed(this, 500)
+        }
+    }
+
+    // في ركن الأطفال: السورة تخلص وتوقف (ما تنتقل للي بعدها)
+    private var prevAutoNext = true
+    override fun onResume() { super.onResume(); prevAutoNext = QuranPlayer.autoNext; QuranPlayer.autoNext = false; h.post(sync) }
+    override fun onPause() { super.onPause(); QuranPlayer.autoNext = prevAutoNext; h.removeCallbacks(sync) }
+    override fun onDestroy() { h.removeCallbacksAndMessages(null); if (lastPlayed > 0) QuranPlayer.stop(this); super.onDestroy() }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -365,7 +386,15 @@ class KidsActivity : Screen() {
         starsTv = tv("", 22f, C_GOLD, true).apply { gravity = Gravity.CENTER }
         add(starsTv, 12); showStars()
 
-        add(tv("📖 قصار السور (اضغط للاستماع، والتكرار يساعد على الحفظ)", 16f, C_GOLD, true), 16)
+        add(tv("📖 قصار السور", 18f, C_GOLD, true), 16)
+        val ctl = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        lateinit var repBtn: TextView
+        repBtn = pill("🔁 التكرار: مطفأ", false) {
+            repeatOn = !repeatOn; repBtn.text = if (repeatOn) "🔁 التكرار: شغّال" else "🔁 التكرار: مطفأ"
+        }
+        ctl.addView(repBtn, LinearLayout.LayoutParams(0, -2, 1f).also { it.marginEnd = dp(6) })
+        ctl.addView(pill("⏹ إيقاف") { repeatOn = false; repBtn.text = "🔁 التكرار: مطفأ"; lastPlayed = 0; QuranPlayer.stop(this) }, LinearLayout.LayoutParams(0, -2, 1f))
+        add(ctl, 8)
         val surahs = listOf(1, 114, 113, 112, 111, 110, 109, 108, 107, 106, 105, 104, 103, 102, 101, 100, 99, 97, 95, 94, 93)
         for (n in surahs) {
             val s = Quran.surah(this, n)
@@ -376,7 +405,15 @@ class KidsActivity : Screen() {
             }
             val learned = sp.getBoolean("s$n", false)
             row.addView(tv("${if (learned) "⭐" else "📗"} سورة ${s.name}", 17f, C_TEXT, true), LinearLayout.LayoutParams(0, -2, 1f))
-            row.addView(tv("▶", 20f, C_GOLD, true).apply { setPadding(dp(10), 0, dp(10), 0); setOnClickListener { QuranPlayer.play(this@KidsActivity, n, 1) } })
+            val pb = tv("▶", 22f, C_GOLD, true).apply {
+                setPadding(dp(12), dp(4), dp(12), dp(4))
+                setOnClickListener {
+                    if (isPlaying(n)) { lastPlayed = 0; QuranPlayer.stop(this@KidsActivity); text = "▶" }
+                    else { lastPlayed = n; QuranPlayer.play(this@KidsActivity, n, 1); text = "⏸" }
+                }
+            }
+            playBtns[n] = pb
+            row.addView(pb)
             row.addView(tv("📖", 18f, C_GOLD).apply { setPadding(dp(10), 0, dp(10), 0); setOnClickListener { Quran.open(this@KidsActivity, n) } })
             row.addView(tv(if (learned) "✔" else "حفظتها", 13f, 0xFF0B231E.toInt(), true).apply {
                 setPadding(dp(10), dp(6), dp(10), dp(6))
